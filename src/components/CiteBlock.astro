@@ -1,0 +1,69 @@
+---
+interface Props {
+  title: string;
+  authors: { name: string }[];
+  date: string;
+  url: string;
+}
+
+const { title, authors, date, url } = Astro.props;
+
+const year = date.split('-')[0] || '2026';
+const authorString = authors.map((a) => a.name).join(' and ');
+const bibtexKey = `lacosse${year}${title.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16)}`;
+
+const bibtex = `@misc{${bibtexKey},
+  title = {${title}},
+  author = {${authorString}},
+  year = {${year}},
+  url = {${url}}
+}`;
+---
+
+<section id="cite" class="mt-16 pt-8 border-t border-line space-y-4">
+  <div class="flex items-baseline justify-between gap-4">
+    <div class="flex items-center gap-2">
+      <span class="text-signal font-mono text-xs font-bold">[ § ]</span>
+      <h2 class="text-lg font-sans font-medium text-ink">CITATION</h2>
+    </div>
+    <span class="text-xs font-mono text-signal">BIBTEX</span>
+  </div>
+
+  <p class="text-sm font-serif text-ink-secondary">
+    {authorString}. <em>{title}</em> ({year}).{' '}
+    <a href={url} class="underline underline-offset-2 text-ink hover:text-signal break-all decoration-blueprint">
+      {url}
+    </a>
+  </p>
+
+  <div class="relative group rounded-lg bg-paper-card border border-line p-4 font-mono text-xs text-ink-primary overflow-x-auto">
+    <button
+      type="button"
+      class="copy-bibtex-btn absolute top-3 right-3 px-2.5 py-1 text-xs font-sans font-medium rounded border border-line bg-paper hover:bg-blueprint-subtle hover:text-signal hover:border-signal text-ink transition-colors shadow-sm"
+      data-bibtex={bibtex}
+    >
+      Copy BibTeX
+    </button>
+    <pre class="pr-24 leading-relaxed select-all"><code>{bibtex}</code></pre>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy-bibtex-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const bibtex = btn.getAttribute('data-bibtex') || '';
+      try {
+        await navigator.clipboard.writeText(bibtex);
+        const originalText = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.classList.add('text-signal', 'border-signal', 'bg-blueprint-subtle');
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.remove('text-signal', 'border-signal', 'bg-blueprint-subtle');
+        }, 2000);
+      } catch (err) {
+        console.error('Failed to copy', err);
+      }
+    });
+  });
+</script>

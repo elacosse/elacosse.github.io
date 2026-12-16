@@ -1,0 +1,50 @@
+---
+import { FILTER_TABS, SITE } from '../data/site';
+
+interface Props {
+  activeCategory?: string;
+}
+
+const { activeCategory = 'all' } = Astro.props;
+---
+
+<header class="w-full max-w-[1200px] mx-auto px-6 sm:px-10 pt-10 pb-6 flex flex-wrap items-baseline justify-between gap-6 border-b border-line">
+  <a href="/" class="wordmark text-2xl sm:text-3xl tracking-tight" aria-label="Eric Lacosse home">
+    <span>{SITE.wordmark}</span><span class="dot" aria-hidden="true"></span>
+  </a>
+
+  <nav class="flex flex-wrap items-center gap-4 sm:gap-6 text-sm font-sans" aria-label="Main Navigation">
+    {FILTER_TABS.map((cat) => (
+      <a
+        href={cat.id === 'all' ? '/' : `/#${cat.id}`}
+        data-nav-category={cat.id}
+        class={`transition-colors duration-150 ${
+          activeCategory === cat.id
+            ? 'text-signal font-medium border-b-2 border-signal pb-0.5'
+            : 'text-ink-muted hover:text-signal'
+        }`}
+      >
+        {cat.label}
+      </a>
+    ))}
+    <a
+      href={SITE.substack}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-ink-muted hover:text-signal transition-colors duration-150"
+    >
+      posts ↗
+    </a>
+    <a
+      href="/about"
+      data-nav-category="about"
+      class={`transition-colors duration-150 ${
+        activeCategory === 'about'
+          ? 'text-signal font-medium border-b-2 border-signal pb-0.5'
+          : 'text-ink-muted hover:text-signal'
+      }`}
+    >
+      about
+    </a>
+  </nav>
+</header>

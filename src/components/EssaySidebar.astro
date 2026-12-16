@@ -1,0 +1,127 @@
+---
+interface Author {
+  name: string;
+  role: string;
+  avatar: string;
+}
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  authors: Author[];
+  headings: Heading[];
+}
+
+const { authors, headings } = Astro.props;
+const tocHeadings = headings.filter((h) => h.depth === 2);
+---
+
+<aside class="w-full lg:w-64 xl:w-72 flex-shrink-0">
+  <div class="lg:sticky lg:top-10 space-y-8">
+    <!-- Authors Section -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-ink-muted">
+        <span>Author{authors.length > 1 ? 's' : ''}</span>
+        <span class="text-signal opacity-70">[ · ]</span>
+      </div>
+      <div class="space-y-3">
+        {authors.map((author) => (
+          <a
+            href="#contributing-authors"
+            class="group flex items-center gap-3 p-1.5 -mx-1.5 rounded-lg hover:bg-blueprint-subtle transition-colors"
+          >
+            <img
+              src={author.avatar}
+              alt={author.name}
+              class="w-10 h-10 rounded-full object-cover border border-line bg-paper-card flex-shrink-0 group-hover:border-signal transition-colors"
+              loading="lazy"
+            />
+            <div class="min-w-0">
+              <div class="text-sm font-medium text-ink group-hover:text-signal transition-colors truncate">
+                {author.name}
+              </div>
+              <div class="text-xs text-ink-muted truncate">{author.role}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <hr class="border-line" />
+
+    <!-- Contents Section (Numbered Jumplinks with Scroll-Spy) -->
+    {tocHeadings.length > 0 && (
+      <nav class="space-y-3" aria-label="Table of Contents">
+        <div class="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-ink-muted">
+          <span>Contents</span>
+          <span class="text-signal opacity-70">FIG. TOC</span>
+        </div>
+        <ol class="space-y-1.5 text-sm font-sans" id="toc-list">
+          {tocHeadings.map((heading) => (
+            <li>
+              <a
+                href={`#${heading.slug}`}
+                class="toc-link block py-1 pl-3 border-l-2 border-transparent text-ink-muted hover:text-signal hover:border-signal transition-all duration-150 leading-snug"
+                data-slug={heading.slug}
+              >
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+
+    <!-- Quick Cite Link -->
+    <div class="pt-2 text-xs font-mono text-ink-muted flex items-center gap-4">
+      <a href="#cite" class="hover:text-signal transition-colors underline underline-offset-4 decoration-blueprint">
+        CITATION ↓
+      </a>
+    </div>
+  </div>
+</aside>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const tocLinks = document.querySelectorAll<HTMLAnchorElement>('.toc-link');
+    if (!tocLinks.length) return;
+
+    const headingElements: HTMLElement[] = [];
+    tocLinks.forEach((link) => {
+      const slug = link.getAttribute('data-slug');
+      if (slug) {
+        const el = document.getElementById(slug);
+        if (el) headingElements.push(el);
+      }
+    });
+
+    function onScroll() {
+      const scrollPos = window.scrollY + 120;
+      let currentActive: HTMLElement | null = null;
+
+      for (const el of headingElements) {
+        if (el.offsetTop <= scrollPos) {
+          currentActive = el;
+        } else {
+          break;
+        }
+      }
+
+      tocLinks.forEach((link) => {
+        const slug = link.getAttribute('data-slug');
+        if (currentActive && currentActive.id === slug) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  });
+</script>

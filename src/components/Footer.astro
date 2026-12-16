@@ -1,0 +1,25 @@
+---
+import { SITE } from '../data/site';
+---
+
+<footer class="w-full mt-auto border-t border-line py-12 px-6 sm:px-10">
+  <div class="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-sm text-ink-muted">
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="/" class="wordmark text-lg tracking-tight text-ink">
+        <span>{SITE.wordmark}</span><span class="dot" aria-hidden="true"></span>
+      </a>
+      <span class="text-ink-faint">/</span>
+      <span class="font-sans text-xs text-black font-medium">
+        Product<span class="text-signal">.</span> Research<span class="text-signal">.</span> Ar(t)cade<span class="text-signal">.</span>
+      </span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-6 font-mono text-xs">
+      <a href="mailto:eric.lacosse@research.fchampalimaud.org" class="hover:text-signal transition-colors">email</a>
+      <a href="https://github.com/elacosse" target="_blank" rel="noopener noreferrer" class="hover:text-signal transition-colors">github ↗</a>
+      <a href="https://elacosse.substack.com" target="_blank" rel="noopener noreferrer" class="hover:text-signal transition-colors">substack ↗</a>
+      <a href="https://x.com/sansplot" target="_blank" rel="noopener noreferrer" class="hover:text-signal transition-colors">x ↗</a>
+      <a href="https://scholar.google.com/citations?user=zDSW_voAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="hover:text-signal transition-colors">scholar ↗</a>
+    </div>
+  </div>
+</footer>

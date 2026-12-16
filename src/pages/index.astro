@@ -1,0 +1,291 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import SymbiosisCanvas from '../components/SymbiosisCanvas.astro';
+import {
+  CATEGORY_META,
+  EXTERNAL_WORK,
+  FILTER_TABS,
+  SITE,
+  type CategoryId,
+} from '../data/site';
+
+interface FeedItem {
+  id: string;
+  title: string;
+  description: string;
+  category: CategoryId;
+  publishedDate: string;
+  metaDate: string;
+  href?: string;
+  isExternal: boolean;
+  linkLabel?: string;
+  thumbnail?: string;
+  thumbnailAlt?: string;
+  kind: 'dispatch' | 'external';
+}
+
+const dispatches = await getCollection('work');
+
+const dispatchItems: FeedItem[] = dispatches.map((entry) => ({
+  id: entry.id,
+  title: entry.data.title,
+  description: entry.data.description,
+  category: entry.data.category,
+  publishedDate: entry.data.publishedDate,
+  metaDate: entry.data.yearLabel || entry.data.publishedDate.replaceAll('-', '.'),
+  href: `/dispatches/${entry.id}/`,
+  isExternal: false,
+  linkLabel: 'Read dispatch',
+  kind: 'dispatch',
+}));
+
+const externalItems: FeedItem[] = EXTERNAL_WORK.map((item) => ({
+  id: item.id,
+  title: item.title,
+  description: item.description,
+  category: item.category,
+  publishedDate: item.publishedDate,
+  metaDate: item.yearLabel,
+  href: item.href,
+  isExternal: true,
+  linkLabel: item.linkLabel,
+  thumbnail: item.image,
+  thumbnailAlt: item.imageAlt || item.title,
+  kind: 'external',
+}));
+
+const allItems = [...dispatchItems, ...externalItems].sort(
+  (a, b) => new Date(b.publishedDate).getTime() - new Date(a.publishedDate).getTime()
+);
+---
+
+<BaseLayout title={`${SITE.name} — ${SITE.tagline}`} description={SITE.description}>
+  <!-- Full-Width Interactive Symbiosis Banner -->
+  <SymbiosisCanvas heightClass="h-[300px] sm:h-[360px]" fullBleed={true}>
+    <header class="w-full max-w-[760px] mx-auto px-6 pb-10 sm:pb-12 space-y-3">
+      <div class="flex items-center gap-3">
+        <a
+          href="/"
+          class="wordmark pointer-events-auto text-3xl sm:text-5xl tracking-tight"
+          aria-label="Eric Lacosse home"
+        >
+          <span>{SITE.wordmark}</span><span class="dot" aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <h1 class="text-xl sm:text-2xl md:text-3xl font-sans font-medium text-black tracking-tight">
+        Cognitive Human-AI Engineering<span class="text-signal font-bold">.</span>
+      </h1>
+    </header>
+  </SymbiosisCanvas>
+
+  <main class="w-full max-w-[760px] mx-auto px-6 py-10 sm:py-14 flex-1">
+    <!-- Category Tabs Filter Rail -->
+    <section class="space-y-10" id="work">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-line">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" role="tablist" aria-label="Work Categories">
+          {FILTER_TABS.map((cat) => {
+            const activeClass =
+              cat.id === 'all' ? 'bg-ink text-white font-medium' : CATEGORY_META[cat.id].tabActiveClass;
+            const idleClass =
+              cat.id === 'all'
+                ? 'text-ink-muted hover:bg-paper-card hover:text-ink'
+                : CATEGORY_META[cat.id].tabIdleClass;
+            return (
+              <button
+                type="button"
+                role="tab"
+                data-category={cat.id}
+                data-active-class={activeClass}
+                data-idle-class={idleClass}
+                class={`category-tab px-3 py-1 text-sm font-sans rounded-md transition-colors duration-150 ${
+                  cat.id === 'all' ? activeClass : idleClass
+                }`}
+                aria-selected={cat.id === 'all'}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div class="flex items-center gap-4 text-sm font-sans">
+          <a
+            href={SITE.substack}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-ink-muted hover:text-signal hover:underline underline-offset-4 decoration-blueprint transition-colors"
+          >
+            posts ↗
+          </a>
+          <a
+            href="/about"
+            class="text-ink-muted hover:text-signal hover:underline underline-offset-4 decoration-blueprint transition-colors"
+          >
+            about
+          </a>
+        </div>
+      </div>
+
+      <!-- Unified Editorial Feed -->
+      <div class="divide-y divide-line-subtle" id="work-feed">
+        {allItems.map((item, index) => (
+          <article
+            class="work-item py-7 group transition-opacity duration-200"
+            data-category={item.category}
+          >
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-5">
+              <div class="space-y-2 flex-1 min-w-0">
+                <div class="flex flex-wrap items-baseline justify-between gap-3 text-xs font-mono">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="item-index text-signal font-semibold">
+                      [{String(index + 1).padStart(2, '0')}]
+                    </span>
+                    <span
+                      class={`uppercase tracking-wider font-semibold text-[11px] px-2 py-0.5 rounded border ${CATEGORY_META[item.category].badgeClass}`}
+                    >
+                      {CATEGORY_META[item.category].badge}
+                    </span>
+                    <span class="text-ink-faint">·</span>
+                    <span class="text-ink-muted tabular-nums">{item.metaDate}</span>
+                  </span>
+                </div>
+
+                <h2 class="text-xl sm:text-2xl font-serif text-ink group-hover:text-signal transition-colors font-normal leading-snug pt-1">
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target={item.isExternal ? '_blank' : undefined}
+                      rel={item.isExternal ? 'noopener noreferrer' : undefined}
+                      class="hover:underline underline-offset-4 decoration-blueprint"
+                    >
+                      {item.title}
+                      {item.isExternal && <span class="text-sm font-mono text-signal ml-1.5">↗</span>}
+                    </a>
+                  ) : (
+                    <span>{item.title}</span>
+                  )}
+                </h2>
+
+                <p class="text-sm font-sans text-ink-muted leading-relaxed">
+                  {item.description}
+                </p>
+
+                {item.href && item.linkLabel && (
+                  <div class="pt-1">
+                    <a
+                      href={item.href}
+                      target={item.isExternal ? '_blank' : undefined}
+                      rel={item.isExternal ? 'noopener noreferrer' : undefined}
+                      class="inline-flex items-center gap-1 text-xs font-mono text-ink-muted hover:text-signal underline underline-offset-4 decoration-blueprint transition-colors"
+                    >
+                      <span>{item.linkLabel}</span>
+                      <span>{item.isExternal ? '↗' : '→'}</span>
+                    </a>
+                  </div>
+                )}
+              </div>
+
+              {item.thumbnail && (
+                <div class="shrink-0 sm:pt-7">
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target={item.isExternal ? '_blank' : undefined}
+                      rel={item.isExternal ? 'noopener noreferrer' : undefined}
+                      class="block overflow-hidden rounded-lg border border-line bg-paper-card hover:border-signal transition-colors"
+                    >
+                      <img
+                        src={item.thumbnail}
+                        alt={item.thumbnailAlt || item.title}
+                        class="w-full sm:w-36 h-40 sm:h-24 object-cover"
+                        loading="lazy"
+                      />
+                    </a>
+                  ) : (
+                    <div class="overflow-hidden rounded-lg border border-line bg-paper-card">
+                      <img
+                        src={item.thumbnail}
+                        alt={item.thumbnailAlt || item.title}
+                        class="w-full sm:w-36 h-40 sm:h-24 object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="hidden py-16 text-center text-sm font-sans text-ink-muted">
+        No items published under this category yet.
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  function setupFilters() {
+    const tabs = document.querySelectorAll<HTMLButtonElement>('.category-tab');
+    const items = document.querySelectorAll<HTMLElement>('.work-item');
+    const emptyState = document.getElementById('empty-state');
+
+    function setActiveCategory(catId: string) {
+      tabs.forEach((tab) => {
+        const isCurrent = tab.getAttribute('data-category') === catId;
+        const activeClass = tab.getAttribute('data-active-class') || 'bg-ink text-white font-medium';
+        const idleClass = tab.getAttribute('data-idle-class') || 'text-ink-muted hover:bg-paper-card hover:text-ink';
+        tab.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        tab.className = `category-tab px-3 py-1 text-sm font-sans rounded-md transition-colors duration-150 ${
+          isCurrent ? activeClass : idleClass
+        }`;
+      });
+
+      let visibleCount = 0;
+      items.forEach((item) => {
+        const itemCat = item.getAttribute('data-category');
+        if (catId === 'all' || itemCat === catId) {
+          item.style.display = 'block';
+          visibleCount++;
+          const idxEl = item.querySelector('.item-index');
+          if (idxEl) {
+            idxEl.textContent = `[${String(visibleCount).padStart(2, '0')}]`;
+          }
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      if (emptyState) {
+        emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      if (catId !== 'all') {
+        history.replaceState(null, '', `#${catId}`);
+      } else {
+        history.replaceState(null, '', window.location.pathname);
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const cat = tab.getAttribute('data-category') || 'all';
+        setActiveCategory(cat);
+      });
+    });
+
+    const initialHash = window.location.hash.replace('#', '');
+    if (['product', 'research', 'artcade'].includes(initialHash)) {
+      setActiveCategory(initialHash);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', setupFilters);
+</script>

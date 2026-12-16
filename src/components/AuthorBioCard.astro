@@ -1,0 +1,78 @@
+---
+interface Props {
+  name: string;
+  role: string;
+  avatar: string;
+  bio: string;
+  links?: { label: string; url: string }[];
+}
+
+const { name, role, avatar, bio, links = [] } = Astro.props;
+---
+
+<div class="author-card p-6 rounded-xl border border-line bg-paper-subtle space-y-4 hover:border-blueprint-border transition-colors">
+  <div class="flex items-start gap-4">
+    <img
+      src={avatar}
+      alt={name}
+      class="w-16 h-16 rounded-full object-cover border border-line flex-shrink-0 bg-paper-card"
+      loading="lazy"
+    />
+    <div class="space-y-1 min-w-0">
+      <h3 class="text-base font-medium font-sans text-ink">{name}</h3>
+      <p class="text-xs font-sans text-ink-muted">{role}</p>
+
+      {links.length > 0 && (
+        <div class="flex flex-wrap items-center gap-3 pt-1 text-xs font-mono text-ink-muted">
+          {links.map((link) => (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-signal underline underline-offset-2 decoration-blueprint transition-colors"
+            >
+              {link.label} ↗
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+
+  <div class="bio-content text-sm text-ink-secondary leading-relaxed font-serif">
+    <p class="bio-text line-clamp-3 transition-all duration-200">{bio}</p>
+  </div>
+
+  {bio.length > 180 && (
+    <button
+      type="button"
+      class="bio-toggle text-xs font-sans font-medium text-ink hover:text-signal transition-colors flex items-center gap-1 focus:outline-none"
+      aria-expanded="false"
+    >
+      <span class="toggle-label text-signal font-mono">+ Read More</span>
+    </button>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll('.author-card').forEach((card) => {
+    const btn = card.querySelector<HTMLButtonElement>('.bio-toggle');
+    const text = card.querySelector<HTMLElement>('.bio-text');
+    const label = card.querySelector<HTMLElement>('.toggle-label');
+
+    if (btn && text && label) {
+      btn.addEventListener('click', () => {
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+        if (isExpanded) {
+          text.classList.add('line-clamp-3');
+          btn.setAttribute('aria-expanded', 'false');
+          label.textContent = '+ Read More';
+        } else {
+          text.classList.remove('line-clamp-3');
+          btn.setAttribute('aria-expanded', 'true');
+          label.textContent = '− Show Less';
+        }
+      });
+    }
+  });
+</script>

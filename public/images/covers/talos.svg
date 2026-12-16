@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#0c1017"/>
+
+  <defs>
+    <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0, 85, 255, 0.08)" stroke-width="0.5"/>
+    </pattern>
+    <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#smallGrid)"/>
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(0, 85, 255, 0.16)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <path d="M 40 60 L 40 40 L 60 40" fill="none" stroke="#0055ff" stroke-width="1.5"/>
+  <path d="M 1160 60 L 1160 40 L 1140 40" fill="none" stroke="#0055ff" stroke-width="1.5"/>
+  <path d="M 40 570 L 40 590 L 60 590" fill="none" stroke="#0055ff" stroke-width="1.5"/>
+  <path d="M 1160 570 L 1160 590 L 1140 590" fill="none" stroke="#0055ff" stroke-width="1.5"/>
+
+  <!-- Vault + Channel routing node diagram -->
+  <g transform="translate(920, 315)">
+    <circle r="200" fill="none" stroke="#0055ff" stroke-width="1" stroke-dasharray="4 6" opacity="0.4"/>
+    <rect x="-110" y="-110" width="220" height="220" rx="8" fill="none" stroke="#0055ff" stroke-width="1.2" opacity="0.55"/>
+    <rect x="-55" y="-55" width="110" height="110" rx="4" fill="none" stroke="#0055ff" stroke-width="1.6" opacity="0.85"/>
+    <circle r="6" fill="#0055ff"/>
+    <circle cx="-110" cy="-110" r="4" fill="#0055ff"/>
+    <circle cx="110" cy="-110" r="4" fill="#0055ff"/>
+    <circle cx="-110" cy="110" r="4" fill="#0055ff"/>
+    <circle cx="110" cy="110" r="4" fill="#0055ff"/>
+    <line x1="-110" y1="-110" x2="110" y2="110" stroke="#0055ff" stroke-width="0.75" stroke-dasharray="3 5" opacity="0.5"/>
+    <line x1="110" y1="-110" x2="-110" y2="110" stroke="#0055ff" stroke-width="0.75" stroke-dasharray="3 5" opacity="0.5"/>
+    <text x="-110" y="-124" font-family="'JetBrains Mono', monospace" font-size="10" fill="#0055ff" opacity="0.75">CHANNELS · VAULT · TRACES</text>
+  </g>
+
+  <rect x="90" y="210" width="12" height="12" fill="#0055ff"/>
+  <text x="115" y="221" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" letter-spacing="2" fill="#0055ff">PRODUCT</text>
+
+  <text x="90" y="310" font-family="'Google Sans Flex', -apple-system, sans-serif" font-size="44" font-weight="500" fill="#ffffff" letter-spacing="-0.02em">Talos</text>
+
+  <text x="90" y="360" font-family="'Google Sans Flex', -apple-system, sans-serif" font-size="18" fill="rgba(255,255,255,0.65)">Personal agent service for Obsidian &amp; Telegram</text>
+
+  <text x="90" y="550" font-family="'JetBrains Mono', monospace" font-size="11" fill="rgba(255,255,255,0.4)">SYSTEM: TALOS-AGENT  ·  LOCAL-FIRST  ·  FIG. 01</text>
+</svg>

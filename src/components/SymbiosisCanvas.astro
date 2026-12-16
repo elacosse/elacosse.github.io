@@ -1,0 +1,420 @@
+---
+interface Props {
+  heightClass?: string;
+  fullBleed?: boolean;
+}
+
+const { heightClass = 'h-[300px] sm:h-[360px]', fullBleed = true } = Astro.props;
+---
+
+<section
+  class={`symbiosis-stage relative w-full ${heightClass} overflow-hidden bg-paper-subtle select-none ${
+    fullBleed ? 'border-b border-line' : 'rounded-lg border border-line'
+  }`}
+  aria-label="Eric Lacosse — Cognitive Human-AI Engineering"
+>
+  <canvas id="symbiosis-canvas" class="block absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+
+  <div class="relative z-10 h-full w-full pointer-events-none flex items-end">
+    <slot />
+  </div>
+</section>
+
+<script>
+  function initSymbiosis() {
+    const canvas = document.getElementById('symbiosis-canvas') as HTMLCanvasElement | null;
+    if (!canvas) return;
+    const container = canvas.parentElement;
+    if (!container) return;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    if (!ctx) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const BG_COLOR = '#fafaf9';
+    const MAX_DIST = 115;
+    const MAX_DIST_SQ = MAX_DIST * MAX_DIST;
+    const MOUSE_RADIUS = 180;
+    const MOUSE_RADIUS_SQ = MOUSE_RADIUS * MOUSE_RADIUS;
+    const MAX_HUMAN_PARTICLES = 72;
+    const SPAWN_INTERVAL_MS = 32;
+
+    interface Particle {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      baseVx: number;
+      baseVy: number;
+      isAI: boolean;
+      size: number;
+      maxSize: number;
+      life: number;
+      age: number;
+    }
+
+    // Smooth ease-in + gentle cubic ease-out envelope in [0, 1]
+    function fadeEnvelope(p: Particle): number {
+      if (p.isAI) return 1;
+      const fadeIn = Math.min(1, p.age * 8);
+      const t = Math.max(0, Math.min(1, p.life));
+      const fadeOut = t * t * (3 - 2 * t);
+      return fadeIn * fadeOut;
+    }
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let aiCount = 0;
+    let particles: Particle[] = [];
+    let humanCount = 0;
+    let rafId = 0;
+    let isVisible = true;
+    let isTabVisible = !document.hidden;
+    let lastSpawn = 0;
+    const pointer = { x: 0, y: 0, active: false };
+
+    let gridCols = 1;
+    let gridRows = 1;
+    let grid: number[][] = [];
+
+    function makeAIParticle(w: number, h: number): Particle {
+      const vx = (Math.random() - 0.5) * 0.55;
+      const vy = (Math.random() - 0.5) * 0.55;
+      const size = Math.random() * 1.4 + 0.85;
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx,
+        vy,
+        baseVx: vx,
+        baseVy: vy,
+        isAI: true,
+        size,
+        maxSize: size,
+        life: 1,
+        age: 1,
+      };
+    }
+
+    function spawnHumanParticle(x: number, y: number, speedScale = 1) {
+      if (humanCount >= MAX_HUMAN_PARTICLES) return;
+      const angle = Math.random() * Math.PI * 2;
+      const speed = (Math.random() * 0.9 + 0.25) * speedScale;
+      const maxSize = Math.random() * 1.7 + 1.4;
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        baseVx: 0,
+        baseVy: 0,
+        isAI: false,
+        size: maxSize,
+        maxSize,
+        life: 1,
+        age: 0,
+      });
+      humanCount++;
+    }
+
+    function resize() {
+      if (!container || !canvas || !ctx) return;
+      const rect = container.getBoundingClientRect();
+      width = Math.max(1, Math.floor(rect.width));
+      height = Math.max(1, Math.floor(rect.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      gridCols = Math.max(1, Math.ceil(width / MAX_DIST));
+      gridRows = Math.max(1, Math.ceil(height / MAX_DIST));
+      grid = Array.from({ length: gridCols * gridRows }, () => []);
+
+      const targetAI = Math.max(36, Math.min(110, Math.floor((width * height) / 4600)));
+      if (particles.length === 0) {
+        aiCount = targetAI;
+        for (let i = 0; i < targetAI; i++) {
+          particles.push(makeAIParticle(width, height));
+        }
+      } else {
+        for (const p of particles) {
+          if (p.x > width) p.x = Math.random() * width;
+          if (p.y > height) p.y = Math.random() * height;
+        }
+        while (aiCount < targetAI) {
+          particles.push(makeAIParticle(width, height));
+          aiCount++;
+        }
+      }
+
+      if (prefersReducedMotion) {
+        renderFrame(false);
+      }
+    }
+
+    const aiBuckets: [number, number, number, number][][] = [[], [], [], []];
+    const blueBuckets: [number, number, number, number][][] = [[], [], [], []];
+
+    function renderFrame(stepPhysics: boolean) {
+      if (!ctx) return;
+
+      ctx.fillStyle = BG_COLOR;
+      ctx.fillRect(0, 0, width, height);
+
+      for (let i = 0; i < grid.length; i++) grid[i].length = 0;
+      for (let b = 0; b < 4; b++) {
+        aiBuckets[b].length = 0;
+        blueBuckets[b].length = 0;
+      }
+
+      const pad = 16;
+
+      // Pass 1: update physics and compact expired human particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+
+        if (stepPhysics) {
+          if (pointer.active) {
+            const dx = pointer.x - p.x;
+            const dy = pointer.y - p.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < MOUSE_RADIUS_SQ && distSq > 4) {
+              const dist = Math.sqrt(distSq);
+              const pull = ((MOUSE_RADIUS - dist) / MOUSE_RADIUS) * (p.isAI ? 0.045 : 0.02);
+              p.vx += (dx / dist) * pull;
+              p.vy += (dy / dist) * pull;
+            }
+          }
+
+          if (p.isAI) {
+            p.vx += (p.baseVx - p.vx) * 0.025;
+            p.vy += (p.baseVy - p.vy) * 0.025;
+          } else {
+            p.vx *= 0.988;
+            p.vy *= 0.988;
+            p.age += 0.016;
+            p.life -= 0.0038;
+            const env = fadeEnvelope(p);
+            p.size = p.maxSize * (0.45 + 0.55 * env);
+            if (p.life <= 0.005) {
+              particles[i] = particles[particles.length - 1];
+              particles.pop();
+              humanCount--;
+              continue;
+            }
+          }
+
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < -pad) p.x = width + pad;
+          else if (p.x > width + pad) p.x = -pad;
+          if (p.y < -pad) p.y = height + pad;
+          else if (p.y > height + pad) p.y = -pad;
+        }
+      }
+
+      // Pass 2: insert surviving particles into spatial hash grid
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const cx = Math.max(0, Math.min(gridCols - 1, Math.floor(p.x / MAX_DIST)));
+        const cy = Math.max(0, Math.min(gridRows - 1, Math.floor(p.y / MAX_DIST)));
+        grid[cy * gridCols + cx].push(i);
+      }
+
+      const offsets = [
+        [0, 0],
+        [1, 0],
+        [-1, 1],
+        [0, 1],
+        [1, 1],
+      ];
+
+      for (let cy = 0; cy < gridRows; cy++) {
+        for (let cx = 0; cx < gridCols; cx++) {
+          const cellA = grid[cy * gridCols + cx];
+          if (cellA.length === 0) continue;
+
+          for (let o = 0; o < offsets.length; o++) {
+            const nx = cx + offsets[o][0];
+            const ny = cy + offsets[o][1];
+            if (nx < 0 || nx >= gridCols || ny >= gridRows) continue;
+            const cellB = grid[ny * gridCols + nx];
+            if (cellB.length === 0) continue;
+
+            const sameCell = o === 0;
+            for (let a = 0; a < cellA.length; a++) {
+              const i = cellA[a];
+              const p1 = particles[i];
+              const startB = sameCell ? a + 1 : 0;
+
+              for (let b = startB; b < cellB.length; b++) {
+                const j = cellB[b];
+                const p2 = particles[j];
+                const dx = p1.x - p2.x;
+                const dy = p1.y - p2.y;
+                const distSq = dx * dx + dy * dy;
+
+                if (distSq < MAX_DIST_SQ) {
+                  const t = 1 - Math.sqrt(distSq) / MAX_DIST;
+                  if (p1.isAI && p2.isAI) {
+                    const bucketIdx = Math.min(3, Math.floor(t * 4));
+                    aiBuckets[bucketIdx].push([p1.x, p1.y, p2.x, p2.y]);
+                  } else {
+                    const strength = t * fadeEnvelope(p1) * fadeEnvelope(p2);
+                    if (strength > 0.03) {
+                      const bucketIdx = Math.min(3, Math.floor(strength * 4));
+                      blueBuckets[bucketIdx].push([p1.x, p1.y, p2.x, p2.y]);
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      const aiAlphas = [0.035, 0.065, 0.1, 0.145];
+      ctx.lineWidth = 0.75;
+      for (let b = 0; b < 4; b++) {
+        const segs = aiBuckets[b];
+        if (segs.length === 0) continue;
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(17, 17, 17, ${aiAlphas[b]})`;
+        for (let k = 0; k < segs.length; k++) {
+          const s = segs[k];
+          ctx.moveTo(s[0], s[1]);
+          ctx.lineTo(s[2], s[3]);
+        }
+        ctx.stroke();
+      }
+
+      const blueAlphas = [0.05, 0.13, 0.24, 0.38];
+      ctx.lineWidth = 0.95;
+      for (let b = 0; b < 4; b++) {
+        const segs = blueBuckets[b];
+        if (segs.length === 0) continue;
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(0, 85, 255, ${blueAlphas[b]})`;
+        for (let k = 0; k < segs.length; k++) {
+          const s = segs[k];
+          ctx.moveTo(s[0], s[1]);
+          ctx.lineTo(s[2], s[3]);
+        }
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(17, 17, 17, 0.28)';
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (!p.isAI) continue;
+        ctx.moveTo(p.x + p.size, p.y);
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      }
+      ctx.fill();
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (p.isAI) continue;
+        const alpha = fadeEnvelope(p);
+        if (alpha <= 0.01) continue;
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(0, 85, 255, ${alpha * 0.12})`;
+        ctx.arc(p.x, p.y, p.size * 2.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(0, 85, 255, ${alpha * 0.78})`;
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function loop() {
+      if (!isVisible || !isTabVisible || prefersReducedMotion) {
+        rafId = 0;
+        return;
+      }
+      renderFrame(true);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function ensureRunning() {
+      if (!rafId && isVisible && isTabVisible && !prefersReducedMotion) {
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    function getRelativePos(clientX: number, clientY: number) {
+      const rect = canvas!.getBoundingClientRect();
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function onPointerMove(e: PointerEvent) {
+      const pos = getRelativePos(e.clientX, e.clientY);
+      pointer.x = pos.x;
+      pointer.y = pos.y;
+      pointer.active = true;
+
+      if (!prefersReducedMotion) {
+        const now = performance.now();
+        if (now - lastSpawn >= SPAWN_INTERVAL_MS) {
+          spawnHumanParticle(pos.x, pos.y, 1);
+          lastSpawn = now;
+        }
+      }
+    }
+
+    function onPointerDown(e: PointerEvent) {
+      const pos = getRelativePos(e.clientX, e.clientY);
+      pointer.x = pos.x;
+      pointer.y = pos.y;
+      pointer.active = true;
+      if (!prefersReducedMotion) {
+        for (let k = 0; k < 6; k++) {
+          spawnHumanParticle(pos.x, pos.y, 1.35);
+        }
+      }
+    }
+
+    function onPointerLeave() {
+      pointer.active = false;
+    }
+
+    canvas.addEventListener('pointermove', onPointerMove, { passive: true });
+    canvas.addEventListener('pointerdown', onPointerDown, { passive: true });
+    canvas.addEventListener('pointerleave', onPointerLeave, { passive: true });
+
+    const resizeObserver = new ResizeObserver(() => resize());
+    resizeObserver.observe(container);
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible) ensureRunning();
+      },
+      { threshold: 0.05 }
+    );
+    intersectionObserver.observe(container);
+
+    document.addEventListener('visibilitychange', () => {
+      isTabVisible = !document.hidden;
+      if (isTabVisible) ensureRunning();
+    });
+
+    resize();
+    ensureRunning();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSymbiosis);
+  } else {
+    initSymbiosis();
+  }
+</script>

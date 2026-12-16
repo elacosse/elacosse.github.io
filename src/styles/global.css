@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ink: #111111;
+    --paper: #FFFFFF;
+    --muted: #71717a;
+    --line: rgba(17, 17, 17, 0.09);
+    --signal: #0055ff;
+    --blueprint: #0055ff;
+    --blueprint-subtle: rgba(0, 85, 255, 0.06);
+    --blueprint-border: rgba(0, 85, 255, 0.22);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  ::selection {
+    background-color: #0055ff;
+    color: #ffffff;
+  }
+}
+
+/* Wordmark with electric blue signature square */
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  text-decoration: none;
+  font-family: 'Google Sans Flex', -apple-system, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #111111;
+  transition: opacity 0.15s ease;
+}
+
+.wordmark:hover {
+  opacity: 0.85;
+}
+
+.wordmark .dot {
+  display: inline-block;
+  width: 0.18em;
+  height: 0.18em;
+  margin-left: 0.08em;
+  background-color: var(--signal);
+  flex-shrink: 0;
+  border-radius: 9999px;
+}
+
+/* Editorial typography */
+.editorial-title {
+  font-family: 'Google Sans Flex', -apple-system, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.editorial-abstract {
+  font-family: 'Roboto Serif', Georgia, serif;
+  font-weight: 350;
+  line-height: 1.6;
+  color: #3f3f46;
+}
+
+.editorial-meta {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: #71717a;
+}
+
+/* Scroll-spy active link */
+.toc-link.active {
+  color: var(--signal) !important;
+  font-weight: 500;
+  border-left-color: var(--signal) !important;
+}
+
+.blueprint-accent {
+  color: var(--signal);
+}
