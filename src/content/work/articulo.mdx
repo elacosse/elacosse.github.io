@@ -1,0 +1,161 @@
+---
+title: "Who gets the next stroke? Drawing with AI in Articulo"
+description: "Where would you put the next line? I’m building Articulo, an iPad drawing app, to explore two questions. When should an AI partner take a turn? And what does it need to see first?"
+category: "product"
+publishedDate: "2026-12-10"
+displayDate: "Dec 10, 2026"
+yearLabel: "ongoing"
+coverImage: "/figures/articulo/wave.png"
+coverAnimation: "/figures/articulo/"
+coverCaption: "A storm in a teacup. A scripted interaction for Articulo, with a sketch inspired by Hokusai’s The Great Wave off Kanagawa. Choose a path to try another continuation."
+authors:
+  - name: "Eric Lacosse"
+    role: "Staff Research Scientist, Champalimaud Foundation"
+    avatar: "/images/authors/eric.svg"
+    bio: "Eric Lacosse is a Staff Research Scientist at the Champalimaud Foundation in Lisbon, working at the intersection of artificial intelligence, human cognition, and interactive software."
+    links:
+      - label: "GitHub"
+        url: "https://github.com/elacosse"
+      - label: "Substack"
+        url: "https://elacosse.substack.com"
+---
+
+import CreativeTimeline from '../../components/CreativeTimeline.astro';
+import RefinementLevels from '../../components/RefinementLevels.astro';
+import RefineRequest from '../../components/RefineRequest.astro';
+
+I’d put a curl of steam above the cup. Give me a few more strokes and I might add a saucer, the edge of a table, a second cup. Someone’s coming over.
+
+Then the triangle appears. I still want to draw a curve, but now I want to put it *underneath* the cup.
+
+How much of the sea was in that triangle?
+
+## 1. Drawing to find out
+
+If I ask you to copy the teacup as accurately as you can, you have a way to tell whether a stroke worked. Look back at the cup. Is the handle too high? Does the ellipse at the rim open too far?
+
+If I ask you to make something of the same teacup, you have another problem. You’re also deciding what would count as a good drawing. A handle that’s much too big might be exactly what you need if, halfway through drawing it, you notice it looks like an ear.
+
+That’s what I mean by a **generative task**. Part of the work is discovering what you want to make as you make it. You can have the same experience writing a paragraph. You read back a sentence you’ve just written, realize you disagree with it, and discover what the essay is about.
+
+Drawing makes this process unusually easy to watch. Your hand leaves a mark. You look at it alongside the marks already there. You notice a relationship you hadn’t planned, and that relationship gives you a reason to move your hand again.
+
+Masaki Suwa and Barbara Tversky [asked designers and novices to find as many interpretations as they could in ambiguous sketches](https://www.tc.columbia.edu/faculty/bt2158/faculty-profile/files/tionscontributetothedynamicconstructionofideas.pdf). They called the ability to reorganize what you see to find new interpretations *constructive perception*. Try it on the cup. Group the ellipse with the handle and you have a rim. Group its top edge with the triangle and you have a deck. The line itself hasn’t moved.
+
+An AI drawing partner gets to intervene in that cycle. It can change what you see while you’re still deciding what you want.
+
+## 2. You can undo a line. Can you unsee it?
+
+There’s a small problem with the demonstration at the top of this page. You can replay it as many times as you like, but you only get to see the cup for the first time once.
+
+In [three experiments on creative generation](https://pubmed.ncbi.nlm.nih.gov/8289661/), Smith, Ward and Schumacher asked people to imagine and sketch new members of a category. Some participants saw three examples first. Their drawings were more likely to include features of those examples. Even explicitly asking people to make their ideas very different from the examples didn’t reduce that tendency.
+
+Those experiments involved examples shown before drawing. I’m interested in what happens when an example arrives *during* a drawing, in your own lines, exactly where you were about to put the pencil.
+
+Imagine that you’d been working toward the two cups at a table. The sail might be a delightful interruption. It might also cost you the second cup and the person you were about to put in the empty chair.
+
+That possibility makes timing a design decision with consequences for the work itself. A pause could mean I’m stuck. It could equally mean I’m picturing the chair.
+
+## 3. Who gets the next turn?
+
+In Articulo, I’m exploring how much control an artist should have over three parts of a partner’s turn. Who starts it? How much can change? How do you answer?
+
+These are separate decisions. Jeba Rezwana and Mary Lou Maher make a similar distinction between [the way collaborators take turns, what they contribute and how they communicate](https://arxiv.org/abs/2204.07666). You can keep the model fixed and change the experience quite dramatically by changing any one of them.
+
+**Who starts it?** Compare tapping a button to invite a suggestion with seeing one every time you lift the Pencil. Between the two strokes of a handle, even a brilliant idea can be an interruption. After the cup is complete, the very same idea might be welcome. The software can detect a Pencil lift. It has much less evidence that you’ve finished a thought.
+
+**How much can change?** Articulo’s experimental Refine tool can strengthen a contour or develop the shading inside a breaking wave. The co-drawing mode I’m exploring, inspired by [SketchAgent](https://arxiv.org/abs/2411.17673), gives the partner room to propose a continuation. The shading in the wave takes hundreds of marks. A couple of strokes suggest a boat. Counting strokes tells you surprisingly little about how much of the idea you’ve handed over.
+
+**How do you answer?** Try *Choose a path* in the animation. The sail and flag appear in red. Accept them and they fade into the blue of the drawing. Choose *Draw steam* and the artist’s stroke crosses the proposed sail, dismissing the whole turn. The same gesture declines an idea and puts a different one on the page.
+
+The animation scripts both responses. In a real session I’d love to see a third one. Keep the sail, draw the steam, and see what sort of engine you’ve got.
+
+## 4. How a machine sees your drawing
+
+Look again at the wave. Where do you think the artist is working?
+
+I find it almost impossible to ignore the crest. It’s the darkest, busiest part of the picture. Yet the artist might have spent the last minute trying to get the bottom of the cup to sit just right in the water. You could study the finished picture all afternoon and never find that out.
+
+Here’s a way to separate those two things. **Keep the picture fixed and change which line was drawn last.** Try the crest, then the cup, then Mount Fuji. Watch what follows your choice and what stays put.
+
+<RefineRequest />
+
+This is a look inside Articulo’s experimental **Refine** tool. The opening animation imagines a co-drawing partner that can introduce a sail. Refine has a narrower job. It works on something the artist has already drawn. In this example it can add up to five strokes.
+
+I used the wave illustration as a background and simulated six ink strokes on a layer above it. In each version, one stroke is new to the partner. I ran those examples through Articulo’s own image encoder and prompt builder. The buttons stand in for three different drawing histories. Nothing you click here goes to a model.
+
+The first picture is identical in all three requests. It shows the whole page, reduced to 1,024 pixels on its long side, with a faint grid every ten units. Imagine trying to shade the underside of the cup from the close-up alone. The wider view tells you what’s splashing against it.
+
+The second JPEG brings the recent work into focus at the original resolution. In these close-ups, the finer grid marks every two units. Articulo fits a rectangle around the new strokes, adds room on each side and keeps the crop at least 36 page units across and tall where it can. The whole page is 100 units wide. Try Fuji and you’ll see the crop slide up against the right edge. The mountain sits off-center because there’s no more paper to its right.
+
+Now look at the little line below the pictures. For the crest, **61 samples become four points**. The four numbers in brackets give the bounds of the stroke. The pairs that follow trace its path, measured from the top left of the page. Articulo keeps up to 28 points per stroke, rounded to a tenth of a page unit. The image carries all the little irregularities that those four points leave out.
+
+Open *Inspect the turn text*. The same set of coordinates appears twice. It tells the partner what changed, and it also serves as a landmark for placing the next mark. Refine can include up to 24 nearby human strokes from the active layer. It also describes the artist’s recent hand in a few words about pressure, length, steadiness and pace. Here those words describe simulated input. The brush and ink colour travel with the request too. The background painting contributes to the pictures but supplies no Pencil samples.
+
+There’s a tempting mistake here. I know where the Pencil was. Do I know what the artist wants help with?
+
+Suppose I’ve just redrawn the handle three times. It might be the part I’m struggling with. It might also be the one part I’ve finally got right. Those two requests would look remarkably similar. That’s why I want the artist to be able to add a note as short as *leave the handle alone*.
+
+## 5. How much help is too much?
+
+Let’s leave the handle alone, then. Look at the white crescent of porcelain between the rim and the water. If you were going to put a shadow there, where would it end?
+
+<RefinementLevels />
+
+Start with *Bold*. Wait for the last stroke, then hide the marks. I find that the bottom of the cup seems to lift out of the water a little when the shadow disappears.
+
+Now tick *Limit each to 2 strokes* and switch between *Subtle* and *Bold*. With the same allowance, one partner darkens a few millimetres of the lip. The other draws a second rim and carries a shadow almost all the way around the bowl. Both have spent exactly two strokes.
+
+In Articulo, the level tells the partner what kind of help I’m asking for. *Subtle* invites small accents. *Moderate* gives it room to develop a local form. *Bold* lets it strengthen the structure of the sketch. The levels start with limits of two, five and ten strokes respectively. I can change the limit independently of the instruction.
+
+I drew these examples to make that distinction visible. The flash of red helps you follow each new line. In the app, Refine draws directly in the artist’s brush by default. There’s no separate acceptance step like the one in the opening co-drawing example.
+
+There’s a decision hidden inside that long blue curve. It puts the cup in shadow on the left. If I keep it, I now have a reason to shade the sail on the same side. A mark a few centimetres long has made a suggestion about the lighting of the entire scene.
+
+That’s the kind of influence I’d like to measure. After keeping a suggestion about the cup, do I change how I draw the sail?
+
+## 6. What two people learn to leave out
+
+The close-up tells the partner where I’ve been working recently. What could it learn from a whole afternoon of drawing together?
+
+One surprising possibility is that a useful partner might eventually need to draw *less*.
+
+In a [repeated drawing game](https://pmc.ncbi.nlm.nih.gov/articles/PMC10110538/), Hawkins and colleagues paired people up. One person drew an object and the other had to pick it out from a set of alternatives. Over repeated rounds the pairs could communicate with fewer strokes. Viewers who lacked the same shared history had more trouble making sense of the increasingly economical drawings.
+
+Think about what it would take to get there with an AI partner. The first time I draw a little loop beside an oval, it could be a handle, an ear or a knot. After we’ve drawn a fleet of teacups together, I’d like to be able to get away with the loop.
+
+But what if today I’m drawing a portrait?
+
+That’s a harder interaction problem than remembering what the loop meant yesterday. The artist needs an inexpensive way to change the convention. One possibility is to let the artist show the partner which relationship matters by drawing directly over its last attempt.
+
+In the second half of the opening animation, the artist draws a few petals on the porcelain. In Articulo’s experimental image studio, **Draw Over** puts that temporary guide on the preview. **Retry** sends the marked-up preview back for another version. The artist can point out *what* and *where* in a single gesture. Whether a partner could learn anything lasting from corrections like this is an open question.
+
+## 7. What survives an undo?
+
+Go back to the teacup. Watch the rim as the live Refine turn arrives, then jump between **Refine** and **Next stroke**.
+
+<CreativeTimeline />
+
+The first stroke traces the left half of the cup’s rim. Given that mark under *Moderate* refinement, the live partner stays on the rim: it extends the line across the right half of the cup and doubles the inner edge of the lip in five strokes. Three-quarters of a second later, Undo removes all five strokes at once. A second after that, the next curve leaves the rim behind and sweeps down the left side of the bowl.
+
+I recorded this twenty-one-second session in Articulo on an iPad simulator. This isn’t a human participant study: I scripted the hover, the initial rim stroke and the follow-up curve with `PencilScript`. The partner’s turn was live. Articulo built the same page and close-up observations shown in Section 4, sent them to a live model (`gpt-6.3-astra`), streamed the resulting strokes onto the canvas, handled the tap on Undo and wrote genuine interaction records. Even the quiet stretches on the tracks come from the real run: the gap after the first stroke includes the test opening the Refine controls, and the seven-second stretch at the start of the pale band is live model latency before the first partner stroke lands.
+
+Two histories let me replay the session. The document stores who drew each stroke and the samples along its path. An optional interaction log, off by default and stored on the device, records events like the Pencil hovering and the partner taking a turn. A clock record lets me line up the document’s timestamps with seconds in the session.
+
+Open the recorded events under the replay. The `transaction` in `partner.turn` matches `undid` in `core.undo`. That’s how I know the tap removed all five rim strokes together. Articulo also links an undo within 30 seconds of a turn to that turn’s ID. Here the `after` field in `partner.turn-undone` gives us the interval, 0.74 seconds.
+
+Look at what the log alone would tell you: five strokes drawn, zero kept, and a next mark somewhere else on the cup. If I scored the partner by how much of its ink survived, I’d give it a zero. In this scripted capture, I know why the follow-up stroke moved down to the bowl—I scheduled it before the model replied. With a person holding the Pencil, though, the exact same sequence of records would leave the harder question open. Did they undo the rim because the partner over-worked it, or because seeing the completed lip for three seconds made them notice that the white bowl underneath needed weight first? Behavioral logs can tell you when a line appeared, how long you waited and how quickly you undid it. By themselves, they still can’t tell you what survived in the artist’s eye.
+
+## 8. What would count as collaboration?
+
+Suppose two artists both dismiss the sail. One carries on drawing a café. The other erases the cup and draws a submarine.
+
+An acceptance rate gives those two turns the same score.
+
+I’d like to run a small experiment in Articulo. Give different artists the same unfinished sketch. Some draw alone. Some see a suggestion immediately. Others see the same suggestion only after they’ve had time to develop a direction of their own. Use several starting sketches so nobody has to encounter the same cup for the first time twice.
+
+I’d look at two scales. Within a drawing, how often does the artist take an idea somewhere the suggestion didn’t specify? Across drawings, do people arrive at a wider range of ideas, or does everybody end up at sea? A suggestion could help each artist get moving while making the group’s drawings more alike.
+
+There’s a reason to be careful even with the beautiful match between the two sketches in the opening animation. Move its final slider halfway across. I made the rough drawing by tracing the main shapes of the detailed one. The animation plays that history backwards. It shows what an exchange *could* look like. It would be very poor evidence that the partner helped anyone discover the sea.
+
+For that, I’d want to sit beside someone drawing a cup and find out what happened to the empty chair.

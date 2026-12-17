@@ -11,6 +11,7 @@ const work = defineCollection({
     displayDate: z.string().optional(),
     yearLabel: z.string().optional(),
     coverImage: z.string().optional(),
+    coverAnimation: z.string().optional(),
     coverCaption: z.string().optional(),
     authors: z.array(
       z.object({

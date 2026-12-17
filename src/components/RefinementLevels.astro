@@ -1,0 +1,142 @@
+---
+const levels = [
+  {
+    name: 'Subtle',
+    note: 'Two short accents deepen the lip of the cup.',
+    marks: [
+      'M633 707 Q647 712 678 713 T716 714',
+      'M916 710 Q943 709 962 703',
+    ],
+  },
+  {
+    name: 'Moderate',
+    note: 'Curved hatching follows the turn of the porcelain.',
+    marks: [
+      'M648 737 Q657 800 731 833',
+      'M654 736 Q668 803 746 832',
+      'M662 742 Q682 807 757 831',
+      'M673 752 Q696 808 767 830',
+      'M686 766 Q714 816 775 828',
+    ],
+  },
+  {
+    name: 'Bold',
+    note: 'A second rim and a long shadow give the bowl more weight.',
+    marks: [
+      'M629 714 C682 728 920 725 967 707',
+      'M642 722 C656 823 751 853 818 854 Q854 851 884 833',
+      'M631 719 C685 735 931 729 966 713',
+      'M649 726 C661 810 744 850 831 849',
+      'M656 728 Q678 844 842 845',
+      'M662 729 Q694 845 853 839',
+      'M670 736 Q713 843 855 834',
+      'M686 751 Q740 838 845 829',
+      'M874 829 Q935 799 951 739',
+      'M889 829 Q950 795 962 723',
+    ],
+  },
+];
+---
+<figure id="refinement-levels">
+  <div class="plate">
+    <div class="row mono"><span>Fig. 03 &nbsp; / &nbsp; Refine</span><span>One turn</span></div>
+    <div class="row controls">
+      <div role="group" aria-label="Refinement level">
+        {levels.map(({name},i) => <button aria-pressed={i===0} data-level={i}>{name}</button>)}
+      </div>
+      <label><input type="checkbox"/> Limit each to 2 strokes</label>
+    </div>
+    <svg viewBox="482 538 662 400" role="img" aria-label="Detail of the sailing cup. Blue strokes develop its rim and shadow.">
+      <image href="/figures/articulo/wave.png" width="1536" height="1024"/>
+      {levels.map(({marks},i) => (
+        <g data-marks={i} style={i===0?'':'display:none'}>
+          {marks.map((d,j) => <path d={d} pathLength="1" style={'--delay:'+j*340+'ms'}/>)}
+        </g>
+      ))}
+    </svg>
+    <div class="row tools">
+      <div class="meter" aria-live="polite">
+        <div aria-hidden="true">{Array.from({length:10},(_,i)=><i class:list={{on:i<2}}/>)}</div>
+        <span>2 strokes</span>
+      </div>
+      <div>
+        <button data-hide>Hide marks</button>
+        <button data-replay>↻ Replay</button>
+      </div>
+    </div>
+    {levels.map(({note},i)=><div class="note" hidden={i!==0}>{note}</div>)}
+  </div>
+  <figcaption>Three scripted refinements of the same drawing. Each uses its full allowance. In Articulo the partner can use fewer strokes, and you can set the limit from 1 to 20.</figcaption>
+</figure>
+
+<script>
+  const plate = document.querySelector<HTMLElement>('#refinement-levels')!;
+  const choices = plate.querySelectorAll<HTMLButtonElement>('[data-level]');
+  const limit = plate.querySelector<HTMLInputElement>('input')!;
+  const hide = plate.querySelector<HTMLButtonElement>('[data-hide]')!;
+  let level = 0;
+
+  function play() {
+    const count = limit.checked ? 2 : [2,5,10][level];
+    choices.forEach((button,i) => button.setAttribute('aria-pressed',String(i===level)));
+    plate.querySelectorAll<HTMLElement>('.note').forEach((note,i) => note.hidden=i!==level);
+    plate.querySelectorAll<SVGGElement>('[data-marks]').forEach((group,i) => {
+      group.style.display = i===level ? '' : 'none';
+      group.querySelectorAll('path').forEach((path,j) => path.style.display=j<count?'':'none');
+    });
+    plate.querySelectorAll('.meter i').forEach((tick,i) => tick.classList.toggle('on',i<count));
+    plate.querySelector('.meter span')!.textContent = count+' strokes';
+    hide.textContent='Hide marks';
+    plate.classList.remove('drawing','original');
+    void plate.offsetWidth;
+    plate.classList.add('drawing');
+  }
+  choices.forEach((button,i) => button.onclick=()=>{level=i;play()});
+  limit.onchange=play;
+  hide.onclick=()=>{
+    plate.classList.remove('drawing');
+    hide.textContent=plate.classList.toggle('original')?'Show marks':'Hide marks';
+  };
+  plate.querySelector<HTMLButtonElement>('[data-replay]')!.onclick=play;
+  const observer = new IntersectionObserver(([entry])=>{
+    if(entry.intersectionRatio>=.4){play();observer.disconnect()}
+  },{threshold:.4});
+  observer.observe(plate);
+</script>
+
+<style>
+  #refinement-levels{--blue:#123cd1;container-type:inline-size;font:14px/1.45 "Google Sans Flex",system-ui,sans-serif}
+  .plate{padding:clamp(12px,3cqw,24px);border:1px solid #d5dcf1;border-radius:12px;background:white}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .mono,.meter{font:12px/1.5 ui-monospace,monospace;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
+  .controls{margin:16px 0}
+  label{display:flex;align-items:center;gap:8px;cursor:pointer}
+  input{accent-color:var(--blue);width:16px;height:16px}
+  button{border-radius:24px;border:1px solid #d4ddff;color:var(--blue);padding:8px 14px;margin-right:3px;cursor:pointer}
+  button[aria-pressed=true],button:hover{background:var(--blue);color:white}
+  svg{display:block;width:100%;overflow:hidden;border-block:1px solid #dce4fb}
+  path{stroke:#16368a;stroke-width:2.5;stroke-linecap:round;fill:none}
+  [data-marks="2"] path:nth-child(-n+2){stroke-width:4}
+  [data-marks="2"] path:nth-child(n+4){stroke-width:1.8}
+  .original path{visibility:hidden}
+  .tools{margin:14px 0}
+  .meter div{display:flex;gap:3px;margin-bottom:4px}
+  .meter i{width:9px;height:5px;background:#e4eafa}
+  .meter i.on{background:var(--blue)}
+  .note{color:#354361}
+  @media(prefers-reduced-motion:no-preference){
+    .drawing path{stroke-dasharray:1;animation:ink .75s var(--delay) both}
+    @keyframes ink{
+      0%{stroke-dashoffset:1;stroke:#de361a}
+      55%{stroke-dashoffset:0;stroke:#de361a}
+      100%{stroke-dashoffset:0;stroke:#16368a}
+    }
+  }
+  @container(max-width:480px){
+    button{font-size:13px;padding:8px 11px}
+    .mono,.meter{font-size:10px}
+    .meter i{width:5px}
+    .tools{gap:6px}
+    .tools button{padding:8px}
+  }
+</style>

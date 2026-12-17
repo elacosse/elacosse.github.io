@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A storm in a teacup · Articulo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162347;background:white;--ink:#123ce0;--red:#e53018;font:16px system-ui,sans-serif}main{width:min(100%,1060px,116vh);margin:auto;padding:clamp(12px,3vw,32px)}
+header,footer,nav,.buttons{display:flex;align-items:center;gap:12px}header,footer{justify-content:space-between}
+header,footer,.mono{font:12px/1.4 'SFMono-Regular',Consolas,monospace;letter-spacing:.07em;color:var(--ink);text-transform:uppercase}
+h1{font:normal clamp(31px,5vw,55px)/1.1 Georgia,serif;letter-spacing:-.044em;margin:12px 0 20px}
+svg{display:block;max-height:max(370px,calc(100svh - 294px));width:100%;overflow:hidden}text{font:23px monospace;letter-spacing:1.2px;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:white;stroke-width:10px}
+.ink{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.ai{stroke:var(--red)}
+nav{border-block:1px solid #cdd6fc;padding:15px 0;min-height:84px;justify-content:space-between}
+#caption{font:clamp(18px,2.1vw,23px)/1.25 Georgia,serif;letter-spacing:-.012em}
+.buttons{gap:7px;flex-shrink:1;justify-content:flex-end}button{border-radius:30px;border:1px solid #bacaff;background:white;color:var(--ink);font:500 14px system-ui;min-height:44px;padding:0 17px;cursor:pointer}button:first-child{background:var(--ink);border-color:var(--ink);color:white}button:hover{box-shadow:0 0 0 3px #e4eaff}button:focus-visible{outline:3px solid #ff826b;outline-offset:2px}
+footer{font-size:11px;letter-spacing:.04em;margin-top:16px;flex-wrap:wrap}i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;background:var(--ink)}i+span{margin-left:14px}span i{background:var(--red)}
+@media(max-width:720px){nav{align-items:start;flex-direction:column;gap:14px}button{padding:0 13px}footer,header{font-size:10px}#caption{min-height:2.5em}h1{margin-bottom:14px}}
+@media(max-width:619px){#history{display:none}#stage{font-size:30px}}
+.buttons{flex-wrap:wrap}button{white-space:nowrap}@media(max-width:720px){.buttons{justify-content:flex-start}}
+#blend:not([hidden]){display:flex;gap:12px;align-items:center;justify-content:center;font:12px monospace;color:var(--ink);margin:6px 0}input{width:35%;accent-color:var(--ink)}
+
+main{width:100%;padding:14px}
+header{margin-bottom:8px}
+svg{height:56vw;max-height:none}
+nav{min-height:80px;padding:10px 0}
+#caption{font-size:18px}
+.buttons{flex-shrink:0}
+button{padding:0 12px}
+footer{margin-top:10px}
+@media(max-width:720px){
+ nav{gap:7px;justify-content:start}
+ .buttons{flex-shrink:1}
+ #caption{font-size:16px}
+ button{font-size:13px;padding:0 9px}
+}
+@media(max-width:619px){svg{height:76vw}}
+@media(max-width:370px){main{padding:8px}button{padding:0 7px;font-size:12px}.buttons{gap:4px}footer{gap:4px}}
+</style>
+<main>
+<header><span>A storm in a teacup</span><span>Fig. 01</span></header>
+
+<svg id="art" viewBox="0 45 1536 880" role="img" aria-label="A hand-drawn cup on an iPad. A partner suggests a sail and flag. The artist can turn the cup into a boat or draw steam instead.">
+<defs>
+<clipPath id="glass"><path d="M562 224 L1207 141 Q1244 137 1257 166 L1454 685 Q1462 708 1435 712 L733 811 Q701 816 693 789 L541 258 Q534 228 562 224"/></clipPath>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#3459fa" stroke-width="1"/></pattern>
+</defs>
+<image href="tablet.png" width="1536" height="1024"/>
+<g clip-path="url(#glass)" class="ink"><g id="drawing" style="opacity:1" stroke-width="8" transform="matrix(.50 -.064 .165 .579 526 235)"><g id="cup"/><g id="overlay"><g id="sail" class="ai"/></g><g id="sea"/><g id="tea"/></g></g>
+<g id="history">
+<g fill="white" stroke="#123ce0" stroke-width="2.6">
+<ellipse cx="259" cy="235" rx="217" ry="147"/>
+<ellipse cx="259" cy="650" rx="217" ry="165"/>
+<path d="M259 446v27m-9-10 9 10 9-10M486 650h68m-11-10 11 10-11 10" fill="none"/></g>
+<g class="ink" style="stroke-width:7"><use href="#cup" transform="translate(-339 -320) scale(.72)"/>
+<g transform="translate(-228 261) scale(.59)"><use href="#cup"/><use id="proposal" href="#sail" class="ai"/></g></g>
+<text x="259" y="420">01   HUMAN SKETCH</text>
+<text id="label" x="259" y="858">02   PARTNER PROPOSAL</text>
+</g>
+<text id="stage" x="1000" y="895">01   HUMAN SKETCH</text>
+<defs><clipPath id="reveal"><path id="sweep"/></clipPath></defs>
+<g id="studio" style="mix-blend-mode:multiply" clip-path="url(#glass)">
+<g clip-path="url(#reveal)"><image href="wave.png" transform="matrix(.50 -.064 .165 .579 526 235)" width="1536" height="1024"/></g>
+<g transform="matrix(.50 -.064 .165 .579 526 235) translate(796 765) scale(1.52) rotate(5) translate(-900 -598)"><g id="pattern"><g transform="translate(900 598) rotate(-5)"><path d="M-77 -8 Q-46 21 1 1 T81 -14M-80 -5 Q-45 24 0 3T81 -11" stroke="#123aaf" stroke-width="1.45" fill="none" opacity="1.00"/><g transform="scale(-1 1)"><g transform="translate(22 7) rotate(-60)"><path d="M0 0Q5 -9 15 -3Q6 5 0 0" stroke="#123aaf" stroke-width="0.90" fill="#123aaf" opacity="1.00"/><path d="M0 0L12 -3" stroke="#fff" stroke-width="0.65" fill="none" opacity="1.00"/></g><g transform="translate(32 5) rotate(28)"><path d="M0 0Q5 -9 15 -3Q6 5 0 0" stroke="#123aaf" stroke-width="0.90" fill="#123aaf" opacity="1.00"/><path d="M0 0L12 -3" stroke="#fff" stroke-width="0.65" fill="none" opacity="1.00"/></g><g transform="translate(42 3) rotate(-60)"><path d="M0 0Q5 -9 15 -3Q6 5 0 0" stroke="#123aaf" stroke-width="0.90" fill="#123aaf" opacity="1.00"/><path d="M0 0L12 -3" stroke="#fff" stroke-width="0.65" fill="none" opacity="1.00"/></g><g transform="translate(52 1) rotate(28)"><path d="M0 0Q5 -9 15 -3Q6 5 0 0" stroke="#123aaf" stroke-width="0.90" fill="#123aaf" opacity="1.00"/><path d="M0 0L12 -3" stroke="#fff" stroke-width="0.65" fill="none" opacity="1.00"/></g><g transform="translate(62 -1) rotate(-60)"><path d="M0 0Q5 -9 15 -3Q6 5 0 0" stroke="#123aaf" stroke-width="0.90" fill="#123aaf" opacity="1.00"/><path d="M0 0L12 -3" stroke="#fff" stroke-width="0.65" fill="none" opacity="1.00"/></g></g><g transform="scale(1 1)"><g transform="translate(22 7) rotate(-60)"><path d="M0 0Q5 -9 15 -3Q6 5 0 0" stroke="#123aaf" stroke-width="0.90" fill="#123aaf" opacity="1.00"/><path d="M0 0L12 -3" stroke="#fff" stroke-width="0.65" fill="none" opacity="1.00"/></g><g transform="translate(32 5) rotate(28)"><path d="M0 0Q5 -9 15 -3Q6 5 0 0" stroke="#123aaf" stroke-width="0.90" fill="#123aaf" opacity="1.00"/><path d="M0 0L12 -3" stroke="#fff" stroke-width="0.65" fill="none" opacity="1.00"/></g><g transform="translate(42 3) rotate(-60)"><path d="M0 0Q5 -9 15 -3Q6 5 0 0" stroke="#123aaf" stroke-width="0.90" fill="#123aaf" opacity="1.00"/><path d="M0 0L12 -3" stroke="#fff" stroke-width="0.65" fill="none" opacity="1.00"/></g><g transform="translate(52 1) rotate(28)"><path d="M0 0Q5 -9 15 -3Q6 5 0 0" stroke="#123aaf" stroke-width="0.90" fill="#123aaf" opacity="1.00"/><path d="M0 0L12 -3" stroke="#fff" stroke-width="0.65" fill="none" opacity="1.00"/></g><g transform="translate(62 -1) rotate(-60)"><path d="M0 0Q5 -9 15 -3Q6 5 0 0" stroke="#123aaf" stroke-width="0.90" fill="#123aaf" opacity="1.00"/><path d="M0 0L12 -3" stroke="#fff" stroke-width="0.65" fill="none" opacity="1.00"/></g></g><g transform="translate(0 0) scale(1)"><g transform="rotate(0)"><path d="M0 0Q-23 -18 -4 -24L0 -20 4 -24Q22 -18 0 0" stroke="#123aaf" stroke-width="1.60" fill="#fff" opacity="1.00"/><path d="M0 -2Q-6 -8 -6 -14.03" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-4 -8 -4 -15.82" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-2 -8 -2 -16.63" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q0 -8 0 -18.75" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q2 -8 2 -16.51" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q4 -8 4 -14.33" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q6 -8 6 -18.48" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><circle cx="0.0" cy="-10.0" r="1.8" fill="#123aaf"/></g><g transform="rotate(72)"><path d="M0 0Q-23 -18 -4 -24L0 -20 4 -24Q22 -18 0 0" stroke="#123aaf" stroke-width="1.60" fill="#fff" opacity="1.00"/><path d="M0 -2Q-6 -8 -6 -18.87" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-4 -8 -4 -15.52" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-2 -8 -2 -14.85" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q0 -8 0 -17.06" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q2 -8 2 -15.57" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q4 -8 4 -14.13" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q6 -8 6 -15.89" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><circle cx="0.0" cy="-10.0" r="1.8" fill="#123aaf"/></g><g transform="rotate(144)"><path d="M0 0Q-23 -18 -4 -24L0 -20 4 -24Q22 -18 0 0" stroke="#123aaf" stroke-width="1.60" fill="#fff" opacity="1.00"/><path d="M0 -2Q-6 -8 -6 -17.96" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-4 -8 -4 -14.81" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-2 -8 -2 -14.43" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q0 -8 0 -18.37" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q2 -8 2 -16.73" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q4 -8 4 -14.00" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q6 -8 6 -16.71" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><circle cx="0.0" cy="-10.0" r="1.8" fill="#123aaf"/></g><g transform="rotate(216)"><path d="M0 0Q-23 -18 -4 -24L0 -20 4 -24Q22 -18 0 0" stroke="#123aaf" stroke-width="1.60" fill="#fff" opacity="1.00"/><path d="M0 -2Q-6 -8 -6 -14.04" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-4 -8 -4 -15.95" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-2 -8 -2 -18.62" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q0 -8 0 -17.13" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q2 -8 2 -14.23" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q4 -8 4 -14.85" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q6 -8 6 -18.70" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><circle cx="0.0" cy="-10.0" r="1.8" fill="#123aaf"/></g><g transform="rotate(288)"><path d="M0 0Q-23 -18 -4 -24L0 -20 4 -24Q22 -18 0 0" stroke="#123aaf" stroke-width="1.60" fill="#fff" opacity="1.00"/><path d="M0 -2Q-6 -8 -6 -16.04" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-4 -8 -4 -14.04" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-2 -8 -2 -16.87" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q0 -8 0 -16.79" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q2 -8 2 -15.26" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q4 -8 4 -15.08" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q6 -8 6 -17.15" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><circle cx="0.0" cy="-10.0" r="1.8" fill="#123aaf"/></g><circle cx="0.0" cy="0.0" r="4.0" fill="#123aaf"/></g><g transform="translate(-49 0) scale(0.46)"><g transform="rotate(0)"><path d="M0 0Q-23 -18 -4 -24L0 -20 4 -24Q22 -18 0 0" stroke="#123aaf" stroke-width="1.60" fill="#fff" opacity="1.00"/><path d="M0 -2Q-6 -8 -6 -16.21" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-4 -8 -4 -17.52" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-2 -8 -2 -14.71" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q0 -8 0 -14.81" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q2 -8 2 -17.77" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q4 -8 4 -16.45" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q6 -8 6 -17.43" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><circle cx="0.0" cy="-10.0" r="1.8" fill="#123aaf"/></g><g transform="rotate(72)"><path d="M0 0Q-23 -18 -4 -24L0 -20 4 -24Q22 -18 0 0" stroke="#123aaf" stroke-width="1.60" fill="#fff" opacity="1.00"/><path d="M0 -2Q-6 -8 -6 -15.95" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-4 -8 -4 -18.05" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-2 -8 -2 -14.54" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q0 -8 0 -16.30" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q2 -8 2 -18.69" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q4 -8 4 -14.16" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q6 -8 6 -14.39" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><circle cx="0.0" cy="-10.0" r="1.8" fill="#123aaf"/></g><g transform="rotate(144)"><path d="M0 0Q-23 -18 -4 -24L0 -20 4 -24Q22 -18 0 0" stroke="#123aaf" stroke-width="1.60" fill="#fff" opacity="1.00"/><path d="M0 -2Q-6 -8 -6 -18.91" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-4 -8 -4 -18.18" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-2 -8 -2 -16.55" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q0 -8 0 -16.11" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q2 -8 2 -17.77" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q4 -8 4 -14.60" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q6 -8 6 -14.22" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><circle cx="0.0" cy="-10.0" r="1.8" fill="#123aaf"/></g><g transform="rotate(216)"><path d="M0 0Q-23 -18 -4 -24L0 -20 4 -24Q22 -18 0 0" stroke="#123aaf" stroke-width="1.60" fill="#fff" opacity="1.00"/><path d="M0 -2Q-6 -8 -6 -15.06" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-4 -8 -4 -18.56" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-2 -8 -2 -17.63" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q0 -8 0 -15.05" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q2 -8 2 -15.25" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q4 -8 4 -18.75" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q6 -8 6 -18.65" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><circle cx="0.0" cy="-10.0" r="1.8" fill="#123aaf"/></g><g transform="rotate(288)"><path d="M0 0Q-23 -18 -4 -24L0 -20 4 -24Q22 -18 0 0" stroke="#123aaf" stroke-width="1.60" fill="#fff" opacity="1.00"/><path d="M0 -2Q-6 -8 -6 -16.11" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-4 -8 -4 -18.04" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-2 -8 -2 -18.52" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q0 -8 0 -14.34" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q2 -8 2 -15.15" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q4 -8 4 -14.72" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q6 -8 6 -15.35" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><circle cx="0.0" cy="-10.0" r="1.8" fill="#123aaf"/></g><circle cx="0.0" cy="0.0" r="4.0" fill="#123aaf"/></g><g transform="translate(48 -5) scale(0.53)"><g transform="rotate(0)"><path d="M0 0Q-23 -18 -4 -24L0 -20 4 -24Q22 -18 0 0" stroke="#123aaf" stroke-width="1.60" fill="#fff" opacity="1.00"/><path d="M0 -2Q-6 -8 -6 -14.20" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-4 -8 -4 -14.50" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-2 -8 -2 -16.07" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q0 -8 0 -15.21" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q2 -8 2 -14.99" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q4 -8 4 -15.86" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q6 -8 6 -18.84" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><circle cx="0.0" cy="-10.0" r="1.8" fill="#123aaf"/></g><g transform="rotate(72)"><path d="M0 0Q-23 -18 -4 -24L0 -20 4 -24Q22 -18 0 0" stroke="#123aaf" stroke-width="1.60" fill="#fff" opacity="1.00"/><path d="M0 -2Q-6 -8 -6 -15.07" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-4 -8 -4 -14.18" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-2 -8 -2 -17.33" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q0 -8 0 -17.12" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q2 -8 2 -17.27" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q4 -8 4 -14.54" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q6 -8 6 -15.46" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><circle cx="0.0" cy="-10.0" r="1.8" fill="#123aaf"/></g><g transform="rotate(144)"><path d="M0 0Q-23 -18 -4 -24L0 -20 4 -24Q22 -18 0 0" stroke="#123aaf" stroke-width="1.60" fill="#fff" opacity="1.00"/><path d="M0 -2Q-6 -8 -6 -16.36" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-4 -8 -4 -15.71" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-2 -8 -2 -17.70" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q0 -8 0 -16.45" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q2 -8 2 -16.93" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q4 -8 4 -18.90" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q6 -8 6 -18.64" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><circle cx="0.0" cy="-10.0" r="1.8" fill="#123aaf"/></g><g transform="rotate(216)"><path d="M0 0Q-23 -18 -4 -24L0 -20 4 -24Q22 -18 0 0" stroke="#123aaf" stroke-width="1.60" fill="#fff" opacity="1.00"/><path d="M0 -2Q-6 -8 -6 -17.62" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-4 -8 -4 -18.12" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-2 -8 -2 -17.14" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q0 -8 0 -14.10" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q2 -8 2 -16.42" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q4 -8 4 -16.09" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q6 -8 6 -14.36" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><circle cx="0.0" cy="-10.0" r="1.8" fill="#123aaf"/></g><g transform="rotate(288)"><path d="M0 0Q-23 -18 -4 -24L0 -20 4 -24Q22 -18 0 0" stroke="#123aaf" stroke-width="1.60" fill="#fff" opacity="1.00"/><path d="M0 -2Q-6 -8 -6 -16.45" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-4 -8 -4 -18.73" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q-2 -8 -2 -18.81" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q0 -8 0 -14.10" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q2 -8 2 -14.72" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q4 -8 4 -14.32" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><path d="M0 -2Q6 -8 6 -15.44" stroke="#123aaf" stroke-width="0.80" fill="none" opacity="1.00"/><circle cx="0.0" cy="-10.0" r="1.8" fill="#123aaf"/></g><circle cx="0.0" cy="0.0" r="4.0" fill="#123aaf"/></g></g></g>
+<g id="mark" class="ink" style="stroke:#e33618;stroke-width:4.6"/></g>
+</g>
+<g id="pen" stroke="#123ce0" fill="white" stroke-width="1.8" stroke-linejoin="round" visibility="hidden">
+<path d="M0 0L55 -14H363a14 14 0 0 1 0 28H55Z"/>
+<path fill="url(#hatch)" d="M18 4L55 6H375L363 14H55Z"/>
+<path d="M18 -5V5M55 -14V14M344 -14V14"/><path d="M0 0L13 -3V3Z" fill="#123ce0"/></g>
+<circle id="tip" r="8" fill="#ea3519" stroke="white" stroke-width="3" visibility="hidden"/>
+</svg>
+<label id="blend" hidden>Rough sketch <input type="range" min="0" max="100" value="100" aria-label="Detail opacity"> Detailed sketch</label>
+<nav><div id="caption" aria-live="polite"></div><div class="buttons"></div></nav>
+<footer><div><i></i>Canvas<span><i></i>Proposal</span></div><div>Scripted turns</div></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),art=el('art'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function layout(){art.setAttribute('viewBox',innerWidth<620?'499 105 1010 830':'0 45 1536 880')}
+layout();addEventListener('resize',()=>{layout();render()});
+const strokes={
+mark:[[950,'M902 597C868 582 889 565 899 589C906 557 934 585 908 595C944 591 920 625 905 605C914 633 878 624 894 604C865 617 865 585 902 597'],[380,'M898 601Q858 620 825 592'],[400,'M901 601Q956 587 974 600']],cup:[
+[740,'M626 702C629 682 967 682 970 699C972 717 632 720 626 702'],
+[540,'M626 702C639 820 710 870 796 868Q947 865 970 699'],
+[390,'M969 734C1050 650 1104 772 940 813'],
+[160,'M760 864Q804 878 838 861']],
+sail:[
+[865,'M904 707L929 434L926 461Q830 548 634 700Q736 640 904 700'],
+[530,'M928 445C962 427 974 475 1016 458Q1037 450 1068 472C1036 465 1020 464 998 475Q979 477 927 456Z',true]],
+sea:[
+[940,'M0 184Q260 33 370 20Q531 5 641 34Q740 26 745 68Q719 42 709 85Q698 55 661 65Q677 96 654 101'],
+[920,'M601 87Q655 62 681 122Q715 83 745 97Q702 126 780 99Q855 93 858 137Q836 114 818 145Q874 183 929 170Q951 227 908 202Q874 226 975 246Q928 233 956 273Q1017 244 1040 291'],
+[880,'M1035 290Q990 264 983 298Q1005 326 983 345Q959 306 944 328Q969 384 931 394Q951 361 903 324Q921 356 883 361Q905 335 839 313Q829 343 803 333Q836 399 778 427Q793 382 753 367Q713 419 746 363Q734 322 692 347Q696 286 633 301'],
+[690,'M633 301C427 284 370 470 415 574Q460 697 631 755'],
+[450,'M68 382Q230 204 383 178M275 470Q291 620 500 712'],
+[480,'M0 929Q181 840 304 759Q356 724 409 781Q362 758 380 789Q508 865 591 800'],
+[730,'M288 1024Q501 777 587 808Q676 885 810 928Q975 985 1100 904Q1391 719 1446 788Q1403 777 1412 806L1536 863'],
+[500,'M836 880Q1010 872 1188 753Q1230 724 1247 745Q1219 740 1242 768Q1290 778 1305 790'],
+[400,'M1080 741Q1266 737 1358 656L1384 656Q1446 712 1536 719'],
+[240,'M1326 688L1350 681L1340 702L1373 676L1385 695L1394 686L1427 697'],
+[160,'M522 433q-6 -18 10 -12q6 10 -10 12'],
+[140,'M1093 326q-11 -7 -6 4q16 13 6 -4'],
+[150,'M1148 298q10 -4 7 9Z']],
+tea:[
+[680,'M798 694C933 578 648 555 822 385'],
+[480,'M896 661C998 570 842 514 923 434'],
+[490,'M713 651Q653 595 732 493'],
+[800,'M675 818C319 916 842 973 1053 865Q1207 787 1001 808'],
+[440,'M568 894Q793 1011 1098 863']]
+};
+const durations={};
+for(const [name,items] of Object.entries(strokes)){
+ let t=0;
+ strokes[name]=items.map(([ms,d,fill])=>{
+  const path=document.createElementNS(art.namespaceURI,'path');
+  path.setAttribute('d',d);el(name).append(path);
+  const length=path.getTotalLength();path.style.strokeDasharray=length+' '+(length+5);
+  const start=t;t+=ms+95;return {path,start,ms,length,fill}
+ });durations[name]=t;
+}
+let mode='cup',time=0,paused=false,last=0,frame,visible=false;
+const studioModes=['develop','preview','mark','marked','retry','revised','placed','compare'];
+Object.assign(durations,{develop:3400,retry:1450});
+const copy={develop:'Refine Sketch follows the original lines.',preview:'Preview 1 of 2 · Plain porcelain',mark:'The artist sketches a flower on the preview.',marked:'The red guide is temporary. Retry uses it to revise the preview.',retry:'The flower becomes a porcelain pattern.',revised:'Preview 2 of 2 · Painted porcelain',placed:'The sketch is on a new layer. The original is still underneath.',compare:'The original drawing, with the new layer hidden.',cup:'Where would you put the next line?',sail:'The partner proposes a sail and a flag.',choice:'What would you do with the partner’s suggestion?',sea:'The artist draws a wave around the cup.',tea:'Drawing across the proposal dismisses it.',boat:'When did the cup become a boat?',steam:'The same cup, still warm.',review:'The sail and flag form one turn.',undo:'One undo removes the sail and flag together.'};
+const slider=el('blend').querySelector('input');
+slider.oninput=()=>render();
+let film=location.hash!=='#interactive'&&!reduce.matches;
+const holds={choice:1500,boat:1400,preview:1350,marked:1850,revised:1750};
+const forward={choice:'sea',boat:'develop',preview:'mark',marked:'retry',revised:'placed'};
+let revised=false,version=1;
+function controls(){
+ el('caption').textContent=film&&mode==='choice'?'The artist accepts the partner’s proposal.':mode==='preview'&&!revised?'Refine Sketch · Preview':mode==='sea'&&time<1100?'Accepted. Both strokes join the drawing.':copy[mode];
+ const box=document.querySelector('.buttons'),focused=box.contains(document.activeElement);box.replaceChildren();
+ const add=(text,fn)=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;box.append(b)};
+ const replay=()=>{film=!reduce.matches;enter('cup')};
+ if(film&&mode!=='placed'&&mode!=='compare'){
+ add(paused?'Resume':'Pause',()=>{paused=!paused;controls();schedule()});
+ add('Choose a path',()=>{film=false;enter('choice')});
+ }else
+ if(mode==='preview'||mode==='revised'){
+ if(!revised)add('Draw Over',()=>enter('mark'));
+ else add(version===2?'Previous version':'Next version',()=>enter(version===2?'preview':'revised'));
+ add('Place as Layer',()=>enter('placed'));add('Discard',()=>enter('boat'))
+ }
+ else if(mode==='marked'){add('Retry',()=>enter('retry'));add('Clear',()=>enter('preview'))}
+ else if(mode==='placed'||mode==='compare'){add(mode==='placed'?'Hide layer':'Show layer',()=>enter(mode==='placed'?'compare':'placed'));add('Choose a path',()=>{film=false;enter('choice')});add('Replay',replay)}
+ else if(mode==='choice'){add('Accept',()=>enter('sea'));add('Draw steam',()=>enter('tea'));add('Replay',replay)}
+ else if(mode==='review'){add('Undo',()=>enter('undo'));add('Continue',()=>enter('sea'))}
+ else if(mode==='boat'||mode==='steam'){if(mode==='boat'){add('Refine Sketch',()=>enter('develop'));add('Review turn',()=>enter('review'))}else add('Try sail',()=>enter('sea'));add('Replay',replay)}
+ else if(mode==='undo'){add('Try again',()=>enter('choice'));add('Replay',replay)}
+ else {add(paused?'Resume':'Pause',()=>{paused=!paused;controls();schedule()});add('Replay',replay)}
+ if(focused)box.firstElementChild.focus({preventScroll:true});
+}
+function render(){
+ const studio=studioModes.includes(mode);
+ el('blend').hidden=mode!=='placed';
+ const alpha=mode==='placed'?Number(slider.value)/100:1;
+ el('studio').style.opacity=alpha;
+ el('drawing').style.opacity=studio&&mode!=='compare'?1-.83*alpha*(mode==='develop'?Math.min(1,Math.max(0,(time-2800)/600)):1):1;
+ document.querySelector('footer span').textContent=studio?'Temporary guide':'Proposal';
+
+ const clamp=x=>Math.min(1,Math.max(0,x));
+ const ease=x=>x*x*(3-2*x);
+ const zoom=studio?(mode==='develop'?ease(clamp(time/850)):1):0;
+ if(innerWidth>=620)art.setAttribute('viewBox',[zoom*484,45+zoom*45,1536-zoom*496,880-zoom*43].join(' '));
+ el('history').style.opacity=1-zoom;
+ el('studio').style.display=studio&&mode!=='compare'?'':'none';
+ const edge=mode==='develop'?300+ease(clamp((time-550)/2850))*1450:1800;
+ el('sweep').setAttribute('d','M400 80H'+(edge+180)+'L'+(edge-180)+' 850H400Z');
+ el('pattern').style.opacity=mode==='retry'?ease(clamp((time-360)/1050)):mode==='revised'||(mode==='placed'&&version===2)?1:0;
+ el('mark').style.opacity=mode==='retry'?1-clamp(time/760):1;
+ const boat=studio||mode==='sea'||mode==='boat'||mode==='review',steam=mode==='tea'||mode==='steam';
+ const ghost=mode==='choice'||mode==='sail';
+ const accepted=boat?(mode==='sea'?ease(clamp(time/950)):1):0;
+ const color='rgb('+[229-211*accepted,48+12*accepted,24+200*accepted].map(Math.round).join(',')+')';
+ el('sail').style.stroke=color;
+ el('overlay').style.opacity=ghost?'.62':boat?String(.62+.38*accepted):mode==='tea'?Math.max(0,.48-time/480):'0';
+ el('proposal').style.opacity=mode==='cup'?'0':ghost?'.62':'1';
+ el('label').textContent=mode==='undo'||steam?'02   DISMISSED':boat?'02   ACCEPTED':'02   PARTNER PROPOSAL';
+ el('stage').textContent=mode==='cup'?'01   HUMAN SKETCH':ghost?'02   PARTNER PREVIEW':mode==='review'?'02   PARTNER TURN':mode==='undo'?'UNDO':'03   HUMAN RESPONSE';
+ if(studio)el('stage').textContent=({develop:'04   REFINE SKETCH',preview:'04   PREVIEW 01',mark:'05   DRAW OVER',marked:'05   DRAW OVER',retry:'06   RETRY',revised:'06   PREVIEW 02',placed:'07   NEW LAYER',compare:'03   ORIGINAL'})[mode];
+ if(mode==='sea'&&time<1100)el('stage').textContent='02   ACCEPTED';
+ el('pen').setAttribute('visibility','hidden');el('tip').setAttribute('visibility','hidden');
+ for(const [name,items] of Object.entries(strokes)){
+ const t=name===mode?time-(name==='sea'?1100:0):name==='cup'||name==='sail'||(name==='sea'&&(studio||mode==='boat'))||(name==='mark'&&(mode==='marked'||mode==='retry'))||(name==='tea'&&steam)?Infinity:-1;
+ for(const [index,{path,start,ms,length,fill}] of items.entries()){
+ const f=Math.max(0,Math.min(1,(t-start)/ms)),p=f*f*(3-2*f);
+ path.style.visibility=f?'visible':'hidden';path.style.strokeDashoffset=length*(1-p);
+ if(fill){path.style.fill=color;path.style.fillOpacity=clamp((f-.66)/.34)}
+ if(t>=start&&t<start+ms+95){
+ const pt=path.getPointAtLength(length*p);
+ if(f===1){
+  const next=items[index+1];
+  const u=(t-start-ms)/95;
+  if(next){const dest=next.path.getPointAtLength(0);pt.x+=(dest.x-pt.x)*u;pt.y+=(dest.y-pt.y)*u-15*Math.sin(Math.PI*u)}
+  else {pt.x+=18*u;pt.y-=20*u}
+ }
+ const tool=el(name==='sail'?'tip':'pen');
+ const screen=pt.matrixTransform((name==='mark'?el('pattern').parentNode:el('drawing')).transform.baseVal.consolidate().matrix);
+ tool.setAttribute('transform','translate('+screen.x+' '+screen.y+') rotate(-32)');tool.setAttribute('visibility','visible')
+ }
+ }}
+}
+function enter(next){if(next==='placed')slider.value=100;mode=next;time=0;paused=false;
+ if(next==='develop')revised=false;
+ if(reduce.matches){if(next==='develop')mode='preview';if(next==='mark')mode='marked';if(next==='retry')mode='revised';if(next==='cup'||next==='sail')mode='choice';if(next==='sea')mode='boat';if(next==='tea')mode='steam'}
+ if(mode==='preview')version=1;
+ if(mode==='revised'){version=2;revised=true}
+ render();controls();schedule()}
+function schedule(){cancelAnimationFrame(frame);last=performance.now();if(visible&&!paused&&(durations[mode]||film&&holds[mode]))frame=requestAnimationFrame(tick)}
+function tick(now){
+ const prev=time;time+=Math.min(80,now-last);last=now;
+
+ if(mode==='sea'&&prev<1100&&time>=1100)el('caption').textContent=copy.sea;
+ if(film&&holds[mode]&&time>holds[mode]){enter(forward[mode]);return}
+ if(time>durations[mode]+(mode==='sea'?1100:mode==='cup'?4200:350)){enter({cup:'sail',sail:'choice',sea:'boat',tea:'steam',develop:'preview',mark:'marked',retry:'revised'}[mode]);return}
+ render();frame=requestAnimationFrame(tick)
+}
+new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.55;schedule()},{threshold:[0,.55]}).observe(art);
+if(location.hash==='#overlap'){version=2;enter('placed');slider.value=50;render()}
+else enter(location.hash==='#studio'?'boat':'cup');
+</script></html>
