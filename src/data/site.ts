@@ -136,7 +136,7 @@ export const EXTERNAL_WORK: ExternalFeedItem[] = [
     id: 'cognitive-synergies',
     title: 'Cognitive Synergies',
     description:
-      'Engineering AI not to replace core human cognitive functions, but to serve as cognitively-aware thought partners that track and amplify human performance during collaborative active memory search and creative exploration. (w/ Mariana Duarte, Peter Todd, and Daniel McNamee)',
+      'Engineering AI not to replace core human cognitive functions, but to serve as cognitively-aware thought partners that track and amplify human performance during collaborative active memory search and creative exploration. (w/ Mariana Duarte, Peter Todd, Graham Todd, and Daniel McNamee)',
     category: 'research',
     publishedDate: '2026-12-21',
     yearLabel: '2026',
