@@ -179,4 +179,51 @@ export const EXTERNAL_WORK: ExternalFeedItem[] = [
     href: 'https://youtu.be/Fa3UvuxguCY',
     linkLabel: 'Watch Example Video',
   },
+  {
+    id: 'predicting-intelligence-fmri',
+    title: 'Predicting Intelligence from fMRI in a Few Minutes of Scan Time',
+    description:
+      'Predicts fluid, crystallized, and general intelligence from resting-state and task fMRI using ensemble PLS regression and Ricci-Forman curvature, outperforming prior benchmarks at a fraction of the scan time.',
+    category: 'research',
+    publishedDate: '2021-03-19',
+    yearLabel: '2021',
+    href: 'https://www.biorxiv.org/content/10.1101/2021.03.18.435935v1.full',
+    linkLabel:
+      'Lohmann, Lacosse et al., Predicting intelligence from fMRI data of the human brain in a few minutes of scan time (bioRxiv 2021)',
+  },
+  {
+    id: 'resting-state-fmri-activation-maps',
+    title: 'Predicting Task Activation Maps from Resting-State fMRI',
+    description:
+      'Shows that most prior connectome-fingerprinting models underperform trivial group-average baselines on whole-cortex task prediction, and introduces a method that reliably beats them.',
+    category: 'research',
+    publishedDate: '2021-02-10',
+    yearLabel: '2021',
+    href: 'https://www.nature.com/articles/s41598-021-82681-8',
+    linkLabel:
+      'Lacosse et al., Jumping over baselines with new methods to predict activation maps from resting-state fMRI (Scientific Reports 2021)',
+  },
+  {
+    id: 'cortical-laminar-fmri-9-4t',
+    title: 'Spatial Accuracy of Cortical Laminar fMRI at 9.4 Tesla',
+    description:
+      'Quantifies how prospective motion correction, distortion correction, and large pial vein bias affect sub-millimeter (650 μm) laminar fMRI accuracy across cortical depths at 9.4T.',
+    category: 'research',
+    publishedDate: '2020-03-01',
+    yearLabel: '2020',
+    href: 'https://www.sciencedirect.com/science/article/pii/S1053811919310250',
+    linkLabel:
+      'Bause et al., Impact of prospective motion correction, distortion correction methods and large vein bias on the spatial accuracy of cortical laminar fMRI at 9.4 Tesla (NeuroImage 2020)',
+  },
+  {
+    id: 'lisa-fmri-statistical-analysis',
+    title: 'LISA: Statistical Analysis for High-Resolution fMRI',
+    description:
+      'Non-parametric, threshold-free fMRI activation detection using non-linear spatial filtering and FDR control to boost statistical power in high-resolution (≥7T) brain imaging.',
+    category: 'research',
+    publishedDate: '2018-10-01',
+    yearLabel: '2018',
+    href: 'https://www.nature.com/articles/s41467-018-06304-z',
+    linkLabel: 'Lohmann, Stelzer, Lacosse et al., LISA improves statistical analysis for fMRI (Nature Communications 2018)',
+  },
 ];
