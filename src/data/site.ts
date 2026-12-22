@@ -33,11 +33,14 @@ export const CATEGORY_META: Record<
   },
 };
 
-export const FILTER_TABS: Array<{ id: 'all' | CategoryId; label: string }> = [
+export type FilterTabId = 'all' | CategoryId | 'dispatches';
+
+export const FILTER_TABS: Array<{ id: FilterTabId; label: string }> = [
   { id: 'all', label: 'all' },
   { id: 'product', label: 'product' },
   { id: 'research', label: 'research' },
   { id: 'artcade', label: 'ar(t)cade' },
+  { id: 'dispatches', label: 'dispatches' },
 ];
 
 export const SITE = {
