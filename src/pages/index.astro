@@ -21,6 +21,7 @@ interface FeedItem {
   href?: string;
   isExternal: boolean;
   linkLabel?: string;
+  extraLinks?: Array<{ label: string; href: string }>;
   thumbnail?: string;
   thumbnailAlt?: string;
   kind: 'dispatch' | 'external';
@@ -51,6 +52,7 @@ const externalItems: FeedItem[] = EXTERNAL_WORK.map((item) => ({
   href: item.href,
   isExternal: true,
   linkLabel: item.linkLabel,
+  extraLinks: item.extraLinks,
   thumbnail: item.image,
   thumbnailAlt: item.imageAlt || item.title,
   kind: 'external',
@@ -170,17 +172,30 @@ const allItems = [...dispatchItems, ...externalItems].sort(
                   {item.description}
                 </p>
 
-                {item.href && item.linkLabel && (
-                  <div class="pt-1">
-                    <a
-                      href={item.href}
-                      target={item.isExternal ? '_blank' : undefined}
-                      rel={item.isExternal ? 'noopener noreferrer' : undefined}
-                      class="inline-flex items-center gap-1 text-xs font-mono text-ink-muted hover:text-signal underline underline-offset-4 decoration-blueprint transition-colors"
-                    >
-                      <span>{item.linkLabel}</span>
-                      <span>{item.isExternal ? '↗' : '→'}</span>
-                    </a>
+                {((item.href && item.linkLabel) || (item.extraLinks && item.extraLinks.length > 0)) && (
+                  <div class="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                    {item.href && item.linkLabel && (
+                      <a
+                        href={item.href}
+                        target={item.isExternal ? '_blank' : undefined}
+                        rel={item.isExternal ? 'noopener noreferrer' : undefined}
+                        class="inline-flex items-center gap-1 text-xs font-mono text-ink-muted hover:text-signal underline underline-offset-4 decoration-blueprint transition-colors"
+                      >
+                        <span>{item.linkLabel}</span>
+                        <span>{item.isExternal ? '↗' : '→'}</span>
+                      </a>
+                    )}
+                    {item.extraLinks?.map((extra) => (
+                      <a
+                        href={extra.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1 text-xs font-mono text-ink-muted hover:text-signal underline underline-offset-4 decoration-blueprint transition-colors"
+                      >
+                        <span>{extra.label}</span>
+                        <span>↗</span>
+                      </a>
+                    ))}
                   </div>
                 )}
               </div>

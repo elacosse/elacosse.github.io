@@ -103,6 +103,7 @@ export interface ExternalFeedItem {
   imageAlt?: string;
   href?: string;
   linkLabel?: string;
+  extraLinks?: Array<{ label: string; href: string }>;
 }
 
 export const EXTERNAL_WORK: ExternalFeedItem[] = [
@@ -117,6 +118,7 @@ export const EXTERNAL_WORK: ExternalFeedItem[] = [
     image: '/img/CCI/aac.png',
     href: 'https://arxiv.org/abs/2610.19177',
     linkLabel: 'Lacosse et al., Multi-System Cognitive Steering for Generative Communication (CHI 2026 Workshop)',
+    extraLinks: [{ label: 'Video Demo', href: 'https://youtu.be/hLwuvXr1QGw' }],
   },
   {
     id: 'cognitive-mechanistic-interpretability',
