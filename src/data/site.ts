@@ -133,9 +133,11 @@ export const EXTERNAL_WORK: ExternalFeedItem[] = [
     description:
       'Engineering AI not to replace core human cognitive functions, but to serve as cognitively-aware thought partners that track and amplify human performance during collaborative active memory search and creative exploration. (w/ Mariana Duarte, Peter Todd, and Daniel McNamee)',
     category: 'research',
-    publishedDate: '2026-01-01',
+    publishedDate: '2026-12-21',
     yearLabel: '2026',
     image: '/img/cogsyn/figure1.png',
+    href: 'https://www.pnas.org/doi/10.1073/pnas.2521811123',
+    linkLabel: 'Lacosse et al., AI models can predict and collaboratively modulate human memory search (PNAS 2026)',
   },
   {
     id: 'palimpsest',
