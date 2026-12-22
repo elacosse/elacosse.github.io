@@ -1,6 +1,6 @@
 # elacosse.github.io
 
-Personal site of Eric Lacosse — [elacosse.github.io](https://elacosse.github.io)
+Personal site of Eric Lacosse — [ericlacosse.com](https://ericlacosse.com)
 
 React + TypeScript + Vite, styled with Tailwind v4. Deployed to GitHub Pages by
 `.github/workflows/deploy.yml` on every push to `main`.

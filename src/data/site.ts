@@ -46,7 +46,7 @@ export const SITE = {
   tagline: 'Cognitive Human-AI Engineering',
   description:
     'Eric Lacosse — Staff Research Scientist at the Champalimaud Foundation building AI products, cognitive research, prototypes, and interactive art.',
-  url: 'https://elacosse.github.io',
+  url: 'https://ericlacosse.com',
   substack: 'https://elacosse.substack.com',
 };
 
@@ -109,10 +109,10 @@ export const EXTERNAL_WORK: ExternalFeedItem[] = [
     description:
       'Adapting pretrained language models as communication aids for patients with ALS, aphasia, or dysarthria. Using eye-tracking, egocentric video, and representation engineering, we investigate "cognitive steering"—guiding personalized AI personas to align with human intent and communicate on behalf of the user.',
     category: 'research',
-    publishedDate: '2026-04-01',
-    yearLabel: 'ongoing',
+    publishedDate: '2026-10-13',
+    yearLabel: '2026',
     image: '/img/CCI/aac.png',
-    href: 'https://bialign-workshop.github.io/2026chi-pdfs/21.pdf',
+    href: 'https://arxiv.org/abs/2610.19177',
     linkLabel: 'Lacosse et al., Multi-System Cognitive Steering for Generative Communication (CHI 2026 Workshop)',
   },
   {
@@ -133,8 +133,8 @@ export const EXTERNAL_WORK: ExternalFeedItem[] = [
     description:
       'Engineering AI not to replace core human cognitive functions, but to serve as cognitively-aware thought partners that track and amplify human performance during collaborative active memory search and creative exploration. (w/ Mariana Duarte, Peter Todd, and Daniel McNamee)',
     category: 'research',
-    publishedDate: '2025-11-01',
-    yearLabel: 'ongoing',
+    publishedDate: '2026-01-01',
+    yearLabel: '2026',
     image: '/img/cogsyn/figure1.png',
   },
   {
