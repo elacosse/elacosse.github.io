@@ -1,7 +1,7 @@
 ---
 title: "ConsonâncIA"
 description: "AI Alignment, Cognitive Maps, and the future of Digital Therapeutics—an immersive audiovisual installation presented at Metamersion: Healing Algorithms at the Champalimaud Foundation."
-category: "artcade"
+category: "dispatches"
 publishedDate: "2025-06-25"
 displayDate: "Jun 25, 2025"
 yearLabel: "2024"
