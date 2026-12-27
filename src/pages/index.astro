@@ -92,13 +92,9 @@ const allItems = [...dispatchItems, ...externalItems].sort(
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" role="tablist" aria-label="Work Categories">
           {FILTER_TABS.map((cat) => {
             const activeClass =
-              cat.id === 'all'
-                ? 'bg-ink text-white font-medium'
-                : cat.id === 'dispatches'
-                  ? 'bg-paper-card text-ink font-medium ring-1 ring-inset ring-line'
-                  : CATEGORY_META[cat.id].tabActiveClass;
+              cat.id === 'all' ? 'bg-ink text-white font-medium' : CATEGORY_META[cat.id].tabActiveClass;
             const idleClass =
-              cat.id === 'all' || cat.id === 'dispatches'
+              cat.id === 'all'
                 ? 'text-ink-muted hover:bg-paper-card hover:text-ink'
                 : CATEGORY_META[cat.id].tabIdleClass;
             return (
@@ -268,7 +264,9 @@ const allItems = [...dispatchItems, ...externalItems].sort(
         const itemKind = item.getAttribute('data-kind');
         const matches =
           catId === 'all' ||
-          (catId === 'dispatches' ? itemKind === 'dispatch' : itemCat === catId);
+          (catId === 'dispatches'
+            ? itemCat === 'dispatches' || itemKind === 'dispatch'
+            : itemCat === catId);
         if (matches) {
           item.style.display = 'block';
           visibleCount++;

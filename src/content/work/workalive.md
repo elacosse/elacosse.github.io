@@ -1,7 +1,7 @@
 ---
 title: "What Is Work For When Output Is Cheap?"
 description: "When AI commoditizes cognitive output, suffering through our work stops looking like discipline and reveals itself as an unexamined habit. On the effort paradox, clean friction, and the ideas behind WorkAlive."
-category: "product"
+category: "dispatches"
 publishedDate: "2026-12-27"
 displayDate: "Dec 27, 2026"
 yearLabel: "2026"

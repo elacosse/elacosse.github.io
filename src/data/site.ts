@@ -1,4 +1,4 @@
-export type CategoryId = 'product' | 'research' | 'artcade';
+export type CategoryId = 'product' | 'research' | 'artcade' | 'dispatches';
 
 export const CATEGORY_META: Record<
   CategoryId,
@@ -31,9 +31,16 @@ export const CATEGORY_META: Record<
     tabActiveClass: 'bg-[#dbeafe] text-[#0038a8] font-medium ring-1 ring-inset ring-[#93c5fd]',
     tabIdleClass: 'text-ink-muted hover:bg-[#dbeafe] hover:text-[#0038a8]',
   },
+  dispatches: {
+    label: 'dispatches',
+    badge: 'dispatches',
+    badgeClass: 'bg-paper-card text-ink border-line',
+    tabActiveClass: 'bg-paper-card text-ink font-medium ring-1 ring-inset ring-line',
+    tabIdleClass: 'text-ink-muted hover:bg-paper-card hover:text-ink',
+  },
 };
 
-export type FilterTabId = 'all' | CategoryId | 'dispatches';
+export type FilterTabId = 'all' | CategoryId;
 
 export const FILTER_TABS: Array<{ id: FilterTabId; label: string }> = [
   { id: 'all', label: 'all' },
@@ -143,6 +150,17 @@ export const EXTERNAL_WORK: ExternalFeedItem[] = [
     yearLabel: 'ongoing',
     href: 'https://github.com/elacosse/talos-pub',
     linkLabel: 'github.com/elacosse/talos-pub',
+  },
+  {
+    id: 'workalive',
+    title: 'WorkAlive — AI Voice Guide for Focused, Mindful Work',
+    description:
+      'An AI voice guide for focused, mindful work—guiding you aloud through a structured work session to get started, stay with resistance, and find more enjoyment in what you do.',
+    category: 'product',
+    publishedDate: '2026-11-20',
+    yearLabel: 'ongoing',
+    href: 'https://workalive.space',
+    linkLabel: 'workalive.space',
   },
   {
     id: 'cognitive-communication-interface',

@@ -6,7 +6,7 @@ const work = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    category: z.enum(['product', 'research', 'artcade']),
+    category: z.enum(['product', 'research', 'artcade', 'dispatches']),
     publishedDate: z.string(),
     displayDate: z.string().optional(),
     yearLabel: z.string().optional(),
