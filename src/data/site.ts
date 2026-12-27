@@ -108,6 +108,19 @@ export interface ExternalFeedItem {
 
 export const EXTERNAL_WORK: ExternalFeedItem[] = [
   {
+    id: 'articulo',
+    title: 'Articulo — An AI Drawing Partner for iPad',
+    description:
+      'A Metal-powered iPad drawing studio for Apple Pencil where an AI partner sketches alongside you.',
+    category: 'product',
+    publishedDate: '2027-01-02',
+    yearLabel: 'ongoing',
+    image: '/img/articulo/wave.png',
+    imageAlt: 'Blue-ink sketch of a teacup sailboat riding a breaking wave, drawn in Articulo',
+    href: 'https://articulo.space',
+    linkLabel: 'articulo.space',
+  },
+  {
     id: 'workalive',
     title: 'WorkAlive - An AI facilitator for work as meditation.',
     description:
