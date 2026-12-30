@@ -29,7 +29,7 @@ For centuries, we accepted that misery as the toll for producing something of va
 
 ## II. The Ancient Curse and the Industrial Mind
 
-The assumption that work must feel punitive runs deep in our culture: the biblical curse of labor (*by the sweat of your brow*), the clock-punching discipline of the factory, the modern corporate grind. We normalized misery as the price of admission for making anything worthwhile.
+The assumption that work must feel punitive runs deep in our culture: the biblical curse of labor (*by the sweat of your brow*), the clock-punching discipline of the factory, the modern corporate grind. As the philosopher Josef Pieper observed, we have been trained to mistrust anything that feels effortless—able to enjoy with a good conscience only what we have acquired through toil and trouble. We normalized misery as the price of admission for making anything worthwhile.
 
 In the industrial era, we learned to look at the natural world as raw material to be measured, stored, and extracted for maximum utility. Modern productivity culture turned that exact machinery inward on ourselves. We treat our own minds, attention, and waking hours as an industrial resource to be strip-mined for deliverables.
 
@@ -55,11 +55,13 @@ The DeepMind authors point to the **effort paradox**: humans do not experience e
 
 Aaron Horwath describes the organizational side of the same shift in [*Now Entering: The Era Of Bleh*](https://www.noemamag.com/now-entering-the-era-of-bleh/), coining the term **"Airbrain"** for the creeping homogenization of AI-mediated knowledge work. Stripping out the slow, collaborative bends in work doesn't just hollow out the person doing it—it flattens the distinctiveness of what gets made.
 
+In [*Rick Rubin Is the Future of Work*](https://www.whitenoise.email/p/rick-rubin-is-the-future-of-work), Tom White argues that when execution becomes cheap, *"the how becomes incidental to the what."* The *how*, he writes, was a prison whose walls were made of necessity; now that those walls are coming down, people are left standing in the open with what Kierkegaard called the "dizziness of freedom"—suddenly responsible for choosing what they actually want, once *"you work, you earn, you are"* no longer holds.
+
 When output is commoditized, the old excuse for our misery collapses. Suffering through your work stops looking like noble discipline and starts looking like what it always was: an unexamined habit.
 
 ## IV. The Unnamed Craft (*Samu*): Pleasure in the Grain
 
-If machines can produce the artifact, what remains irreducibly human in work is direct contact with the material—and who you become while doing it. Human agency, taste, judgment, and understanding only develop inside that contact.
+There is, however, a catch in declaring the *how* dead. White is right that you cannot outsource taste or automate desire—but taste does not grow in a vacuum by wishing at a genie lamp. Human agency, taste, judgment, and understanding are forged *through* direct contact with the material, and who you become while meeting it. Sever the *what* completely from the *how*, and you do not end up with sharper discernment; you end up with the effort paradox and Airbrain.
 
 Zen monasticism has a word for mindful everyday labor: *Samu*. If you believe the reward of sweeping a path is having a permanently clean path, sweeping is pure frustration: leaves keep falling, and the job is never finished. If you realize the point of sweeping is the undivided attention you bring to the current stroke of the broom, sweeping ceases to be a chore and becomes an anchor.
 
@@ -96,7 +98,7 @@ WorkAlive restores work as a bounded container with five stages, each repairing 
 | **Harvest** | Reflecting out loud on what you finished—and then on *what changed in you*. | **Karma Yoga & internal competence** — claiming the fruit that belongs to you even when outputs are cheap or out of your hands. |
 | **Close** | Saving files, putting tools away, and saying goodbye cleanly. | **Voluntary exit** — ending for real so the task does not haunt your evening as cognitive residue. |
 
-Underneath this sits Karma Yoga—an ancient form of cognitive decentering: *you do the work, and the result is not yours.* If satisfaction is tied only to external praise, metrics, or deliverables—all of which are fragile and increasingly automatable—work feels like it never pays. What is actually yours is what changed in *you*: the clarity won, the patience exercised, the craft deepened. That harvest survives work that went badly, and it survives an era where output is abundant.
+Underneath this sits Karma Yoga—an ancient form of cognitive decentering: *you do the work, and the result is not yours.* As White notes, the real bottleneck in an era of cheap execution is rarely the tools; it is the refusal to believe you are allowed to want things. That is why **Seed**—finding one honest thing in *this* stretch of work you can genuinely want—is not a warm-up ritual, and why **Grow** keeps you in direct contact with the craft rather than handing it over. If satisfaction is tied only to external praise, metrics, or deliverables—all of which are fragile and increasingly automatable—work feels like it never pays. What is actually yours is what changed in *you*: the clarity won, the patience exercised, the craft deepened. That harvest survives work that went badly, and it survives an era where output is abundant.
 
 ## VII. Why We Built a Machine
 
@@ -128,4 +130,5 @@ When work is approached as a meditation, getting things done ceases to be an adv
 
 - Chan, S., Jacobs, J., & Cross, L. (2026). [*What is work for? Human wellbeing and the value of work in the AGI era*](https://institute.deepmind.com/essays/what-is-work-for-human-wellbeing-and-the-value-of-work-in-the-agi-era/). Google DeepMind Institute.
 - Horwath, A. (2026). [*Now Entering: The Era Of Bleh*](https://www.noemamag.com/now-entering-the-era-of-bleh/). *Noema Magazine*.
+- White, T. (2026). [*Rick Rubin Is the Future of Work*](https://www.whitenoise.email/p/rick-rubin-is-the-future-of-work). *White Noise*.
 - Chvykov, P. [*Work as Meditation*](https://www.pchvykov.com/post/work-as-meditation).
