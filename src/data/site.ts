@@ -108,6 +108,17 @@ export interface ExternalFeedItem {
 
 export const EXTERNAL_WORK: ExternalFeedItem[] = [
   {
+    id: 'talos',
+    title: 'Talos — My Custom Sovereign Personal AI Agent',
+    description:
+      'A single-user, self-hosted personal agent daemon connecting Telegram to an Obsidian vault and local SQLite database—with fenced channels, plain-text Markdown memory, full execution traces, and support for local models alongside cloud APIs.',
+    category: 'product',
+    publishedDate: '2026-12-30',
+    yearLabel: 'ongoing',
+    href: 'https://github.com/elacosse/talos-pub',
+    linkLabel: 'github.com/elacosse/talos-pub',
+  },
+  {
     id: 'cognitive-communication-interface',
     title: 'Cognitive Communication Interface',
     description:
