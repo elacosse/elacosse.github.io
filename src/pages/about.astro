@@ -29,8 +29,112 @@ import { CONTACT_LINKS, SITE } from '../data/site';
       </p>
     </header>
 
+    <!-- Ethos -->
+    <section class="space-y-6 mb-14">
+      <h2 class="text-2xl font-sans font-medium text-ink">Ethos</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-[310px_1fr] gap-8 sm:gap-10 items-center pt-1">
+        <figure>
+          <svg
+            viewBox="0 0 360 232"
+            class="w-full max-w-[310px] mx-auto overflow-visible"
+            role="img"
+            aria-label="Triangle triad with People at the top, Truth at the bottom left, and Beauty at the bottom right"
+          >
+            <!-- Subtle centroid reference lines -->
+            <g stroke="rgba(17, 17, 17, 0.09)" stroke-width="1" stroke-dasharray="2 3">
+              <line x1="180" y1="52" x2="180" y2="137" />
+              <line x1="105" y1="180" x2="180" y2="137" />
+              <line x1="255" y1="180" x2="180" y2="137" />
+            </g>
+
+            <!-- Main equilateral triad -->
+            <polygon
+              points="180,52 105,180 255,180"
+              fill="rgba(0, 85, 255, 0.025)"
+              stroke="rgba(17, 17, 17, 0.25)"
+              stroke-width="1.25"
+              stroke-linejoin="round"
+            />
+
+            <!-- Center point -->
+            <circle cx="180" cy="137" r="2.2" fill="rgba(17, 17, 17, 0.25)" />
+
+            <!-- Vertex nodes -->
+            <circle cx="180" cy="52" r="5" fill="#0055ff" stroke="#ffffff" stroke-width="2" />
+            <circle cx="105" cy="180" r="5" fill="#0055ff" stroke="#ffffff" stroke-width="2" />
+            <circle cx="255" cy="180" r="5" fill="#0055ff" stroke="#ffffff" stroke-width="2" />
+
+            <!-- People (top) -->
+            <g transform="translate(133, 11) scale(1.35)" fill="none" stroke="#0055ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="5.5" cy="4.5" r="2.2" />
+              <path d="M1.5 12.2c.4-2.2 1.9-3.4 4-3.4s3.6 1.2 4 3.4" />
+              <circle cx="10.4" cy="5.4" r="1.6" />
+              <path d="M10.4 9.1c1.5.1 2.6 1.1 2.9 2.9" />
+            </g>
+            <text
+              x="159"
+              y="26"
+              text-anchor="start"
+              class="fill-ink text-[16px] font-mono font-medium uppercase tracking-[0.1em]"
+            >
+              People
+            </text>
+
+            <!-- Truth (bottom left) -->
+            <g transform="translate(64, 199) scale(1.35)" fill="none" stroke="#0055ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="7" cy="7" r="5.5" />
+              <polygon points="9.2,4.8 7.8,7.8 4.8,9.2 6.2,6.2" fill="none" />
+            </g>
+            <text
+              x="90"
+              y="214"
+              text-anchor="start"
+              class="fill-ink text-[16px] font-mono font-medium uppercase tracking-[0.1em]"
+            >
+              Truth
+            </text>
+
+            <!-- Beauty (bottom right) -->
+            <g transform="translate(208, 199) scale(1.35)" fill="none" stroke="#0055ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 1.5C7.6 5 9 6.4 12.5 7 9 7.6 7.6 9 7 12.5 6.4 9 5 7.6 1.5 7 5 6.4 6.4 5 7 1.5Z" />
+            </g>
+            <text
+              x="234"
+              y="214"
+              text-anchor="start"
+              class="fill-ink text-[16px] font-mono font-medium uppercase tracking-[0.1em]"
+            >
+              Beauty
+            </text>
+          </svg>
+        </figure>
+
+        <dl class="space-y-5">
+          <div class="space-y-1">
+            <dt class="text-xs font-mono uppercase tracking-[0.14em] text-signal">People</dt>
+            <dd class="font-serif text-ink-secondary text-base leading-relaxed">
+              A love for people and the wonderful things between us.
+            </dd>
+          </div>
+          <div class="space-y-1">
+            <dt class="text-xs font-mono uppercase tracking-[0.14em] text-signal">Truth</dt>
+            <dd class="font-serif text-ink-secondary text-base leading-relaxed">
+              A love for seeing things clearly and with rigor.
+            </dd>
+          </div>
+          <div class="space-y-1">
+            <dt class="text-xs font-mono uppercase tracking-[0.14em] text-signal">Beauty</dt>
+            <dd class="font-serif text-ink-secondary text-base leading-relaxed">
+              A love for what moves us before we can explain it.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
     <!-- Motivations -->
-    <section class="space-y-5 mb-14">
+    <section class="space-y-5 mb-14 pt-8 border-t border-line">
       <h2 class="text-2xl font-sans font-medium text-ink">Motivations</h2>
       <div class="space-y-4 font-serif text-ink-secondary text-base sm:text-[17px] leading-relaxed">
         <p>
@@ -43,44 +147,124 @@ import { CONTACT_LINKS, SITE } from '../data/site';
     </section>
 
     <!-- Modes of my work -->
-    <section class="space-y-4 mb-14 pt-8 border-t border-line">
+    <section class="space-y-6 mb-14 pt-8 border-t border-line">
       <h2 class="text-2xl font-sans font-medium text-ink">Modes of my work</h2>
-      <div class="divide-y divide-line-subtle">
-        <div class="py-5 space-y-1.5">
-          <div class="flex items-baseline justify-between gap-4">
-            <h3 class="text-base font-sans font-medium text-ink">
-              <a href="/#product" class="hover:text-signal transition-colors">Product</a>
-            </h3>
-            <span class="text-xs font-mono text-ink-muted">tools &amp; praxis</span>
-          </div>
-          <p class="text-sm font-serif text-ink-secondary leading-relaxed">
-            Tools built to put ideas into everyday practice—exploring new interfaces and tools for creative work and joy.
-          </p>
-        </div>
 
-        <div class="py-5 space-y-1.5">
-          <div class="flex items-baseline justify-between gap-4">
-            <h3 class="text-base font-sans font-medium text-ink">
-              <a href="/#research" class="hover:text-signal transition-colors">Research</a>
-            </h3>
-            <span class="text-xs font-mono text-ink-muted">cognitive science, neuroscience, AI</span>
-          </div>
-          <p class="text-sm font-serif text-ink-secondary leading-relaxed">
-            Cognitive science, neuroscience, brain–machine interfaces, and artificial intelligence—investigating the computational and neural mechanisms of cognition across biological and synthetic systems.
-          </p>
-        </div>
+      <div class="grid grid-cols-1 sm:grid-cols-[310px_1fr] gap-8 sm:gap-10 items-center pt-1">
+        <figure>
+          <svg
+            viewBox="0 0 360 232"
+            class="w-full max-w-[310px] mx-auto overflow-visible"
+            role="img"
+            aria-label="Triangle triad with Product at the top, Research at the bottom left, and Ar(t)cade at the bottom right"
+          >
+            <!-- Subtle centroid reference lines -->
+            <g stroke="rgba(17, 17, 17, 0.09)" stroke-width="1" stroke-dasharray="2 3">
+              <line x1="180" y1="52" x2="180" y2="137" />
+              <line x1="105" y1="180" x2="180" y2="137" />
+              <line x1="255" y1="180" x2="180" y2="137" />
+            </g>
 
-        <div class="py-5 space-y-1.5">
-          <div class="flex items-baseline justify-between gap-4">
-            <h3 class="text-base font-sans font-medium text-ink">
-              <a href="/#artcade" class="hover:text-signal transition-colors">Ar(t)cade</a>
-            </h3>
-            <span class="text-xs font-mono text-ink-muted">prototypes &amp; art</span>
+            <!-- Main equilateral triad -->
+            <polygon
+              points="180,52 105,180 255,180"
+              fill="rgba(0, 85, 255, 0.025)"
+              stroke="rgba(17, 17, 17, 0.25)"
+              stroke-width="1.25"
+              stroke-linejoin="round"
+            />
+
+            <!-- Center point -->
+            <circle cx="180" cy="137" r="2.2" fill="rgba(17, 17, 17, 0.25)" />
+
+            <!-- Vertex nodes -->
+            <circle cx="180" cy="52" r="5" fill="#0055ff" stroke="#ffffff" stroke-width="2" />
+            <circle cx="105" cy="180" r="5" fill="#0055ff" stroke="#ffffff" stroke-width="2" />
+            <circle cx="255" cy="180" r="5" fill="#0055ff" stroke="#ffffff" stroke-width="2" />
+
+            <!-- Product (top) — isometric cube -->
+            <g transform="translate(128, 11) scale(1.35)" fill="none" stroke="#0055ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="7,1.5 12,4.3 12,9.7 7,12.5 2,9.7 2,4.3" />
+              <polyline points="2,4.3 7,7.1 12,4.3" />
+              <line x1="7" y1="7.1" x2="7" y2="12.5" />
+            </g>
+            <text
+              x="154"
+              y="26"
+              text-anchor="start"
+              class="fill-ink text-[16px] font-mono font-medium uppercase tracking-[0.1em]"
+            >
+              Product
+            </text>
+
+            <!-- Research (bottom left) — magnifying glass -->
+            <g transform="translate(34, 199) scale(1.35)" fill="none" stroke="#0055ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="4.2" />
+              <line x1="9.2" y1="9.2" x2="12.5" y2="12.5" />
+            </g>
+            <text
+              x="60"
+              y="214"
+              text-anchor="start"
+              class="fill-ink text-[16px] font-mono font-medium uppercase tracking-[0.1em]"
+            >
+              Research
+            </text>
+
+            <!-- Ar(t)cade (bottom right) — minimal joystick -->
+            <g transform="translate(199, 199) scale(1.35)" fill="none" stroke="#0055ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="7" cy="3.5" r="2" />
+              <line x1="7" y1="5.5" x2="7" y2="10" />
+              <path d="M2.5 12.2h9l-.8-2.2H3.3l-.8 2.2Z" />
+            </g>
+            <text
+              x="225"
+              y="214"
+              text-anchor="start"
+              class="fill-ink text-[16px] font-mono font-medium uppercase tracking-[0.1em]"
+            >
+              Ar(t)cade
+            </text>
+          </svg>
+        </figure>
+
+        <dl class="space-y-5">
+          <div class="space-y-1">
+            <dt class="flex items-baseline justify-between gap-3">
+              <a href="/#product" class="text-xs font-mono uppercase tracking-[0.14em] text-signal hover:underline underline-offset-4">
+                Product
+              </a>
+              <span class="text-xs font-mono text-ink-muted">tools &amp; praxis</span>
+            </dt>
+            <dd class="font-serif text-ink-secondary text-sm leading-relaxed">
+              Tools built to put ideas into everyday practice—exploring new interfaces and tools for creative work and joy.
+            </dd>
           </div>
-          <p class="text-sm font-serif text-ink-secondary leading-relaxed">
-            Interactive prototypes, experiments, and art–science installations—spaces to test ideas in the open.
-          </p>
-        </div>
+
+          <div class="space-y-1">
+            <dt class="flex items-baseline justify-between gap-3">
+              <a href="/#research" class="text-xs font-mono uppercase tracking-[0.14em] text-signal hover:underline underline-offset-4">
+                Research
+              </a>
+              <span class="text-xs font-mono text-ink-muted">cognitive science, neuroscience, AI</span>
+            </dt>
+            <dd class="font-serif text-ink-secondary text-sm leading-relaxed">
+              Cognitive science, neuroscience, brain–machine interfaces, and artificial intelligence—investigating the computational and neural mechanisms of cognition across biological and synthetic systems.
+            </dd>
+          </div>
+
+          <div class="space-y-1">
+            <dt class="flex items-baseline justify-between gap-3">
+              <a href="/#artcade" class="text-xs font-mono uppercase tracking-[0.14em] text-signal hover:underline underline-offset-4">
+                Ar(t)cade
+              </a>
+              <span class="text-xs font-mono text-ink-muted">prototypes &amp; art</span>
+            </dt>
+            <dd class="font-serif text-ink-secondary text-sm leading-relaxed">
+              Interactive prototypes, experiments, and art–science installations—spaces to test ideas in the open.
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
 
