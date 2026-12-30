@@ -1,6 +1,6 @@
 ---
 title: "What Is Work For When Output Is Cheap?"
-description: "When AI commoditizes cognitive output, suffering through our work stops looking like discipline and reveals itself as an unexamined habit. On the effort paradox, clean friction, and the ideas behind WorkAlive."
+description: "AI is forcing a cognitive decentering—displacing the human mind from the center of output. When throughput is cheap, suffering through work stops looking like discipline and reveals itself as an unexamined habit. On the effort paradox, clean friction, and WorkAlive."
 category: "dispatches"
 publishedDate: "2026-12-27"
 displayDate: "Dec 27, 2026"
@@ -35,9 +35,9 @@ In the industrial era, we learned to look at the natural world as raw material t
 
 We spend our days trapped in constant calculation—racing ahead, measuring metrics, managing deadlines—unable to actually dwell in what is right in front of us.
 
-## III. The AI Catalyst: The Death of the Output Excuse
+## III. The AI Catalyst: Cognitive Decentering and the Death of the Output Excuse
 
-Artificial intelligence breaks the old bargain. When a machine can generate code, draft prose, and synthesize research in seconds, raw cognitive throughput is no longer a human monopoly.
+Artificial intelligence is forcing a **cognitive decentering**. Just as earlier scientific shifts displaced humanity from the physical center of the cosmos, machines that can generate code, draft prose, and synthesize research in seconds displace the human mind from its assumed place at the center of cognitive production. Raw throughput is no longer a human monopoly—and that decentering runs as a motif through everything that follows, both in how society relates to work and in how each of us relates to our own minds at the desk.
 
 Public debate around AI and work still defaults to macroeconomics—how many jobs will be displaced, and how we might replace lost wages. Yet in a recent research series from the Google DeepMind Institute, [*What is work for? Human wellbeing and the value of work in the AGI era*](https://institute.deepmind.com/essays/what-is-work-for-human-wellbeing-and-the-value-of-work-in-the-agi-era/), Stephanie Chan, Julian Jacobs, and Logan Cross show why income alone misses what is actually at stake. Work is an **institutional bundle**—a single package that quietly delivers not just a paycheck, but time structure, agency, competence, community, social standing, and purpose.
 
@@ -68,7 +68,7 @@ It helps to distinguish between two kinds of resistance:
 - **Clean friction** is the natural resistance of the craft—the knot in the wood, the messy paragraph, the stubborn bug, the unruly idea.
 - **Dirty friction** is the running internal monologue layered on top of it: *Why is this taking so long? I shouldn't have to deal with this. When can I be done?*
 
-Ninety percent of the suffering in knowledge work lives in that second-order complaint. Drop the complaint, and only the concrete mechanics of the task remain. Finding pleasure in mundane work is not toxic positivity or pretending a spreadsheet is a vacation. It is non-resistance—the quiet satisfaction of high sensory resolution, like a carpenter feeling the grain of the wood: being entirely where your hands are.
+Ninety percent of the suffering in knowledge work lives in that second-order complaint. In psychology, stepping back from that running commentary—seeing a thought as a passing mental event rather than a command—is itself called **cognitive decentering**. Drop the complaint, and only the concrete mechanics of the task remain. Finding pleasure in mundane work is not toxic positivity or pretending a spreadsheet is a vacation. It is non-resistance—the quiet satisfaction of high sensory resolution, like a carpenter feeling the grain of the wood: being entirely where your hands are.
 
 ## V. The Psychology of Avoidance
 
@@ -78,7 +78,7 @@ Procrastination is rarely a moral failure; it is a predictive reflex. Bring a da
 
 Then you switch tabs to Slack, email, or a feed—or hand the hard paragraph over to a generative assistant. Instantly, the knot dissolves. That sudden relief acts as a neurochemical reward for running away. And the deeper cost is hidden: because you bolted, the catastrophe remains permanently untested. Your nervous system never learns that writing an awkward first draft does not actually destroy you.
 
-The antidote is not willpower. It is staying in the room long enough to run an empirical test—to discover, by direct contact, that the catastrophe never happens. The work itself dissolves the dread, but only if you remain present with it.
+The antidote is not willpower; it is a small act of decentering. Instead of obeying the forecast or fighting it, you recognize it as a prediction and stay in the room long enough to run an empirical test—to discover, by direct contact, that the catastrophe never happens. The work itself dissolves the dread, but only if you remain present with it.
 
 ## VI. Restoring the Shape: The Five Stages of Working Whole
 
@@ -96,7 +96,7 @@ WorkAlive restores work as a bounded container with five stages, each repairing 
 | **Harvest** | Reflecting out loud on what you finished—and then on *what changed in you*. | **Karma Yoga & internal competence** — claiming the fruit that belongs to you even when outputs are cheap or out of your hands. |
 | **Close** | Saving files, putting tools away, and saying goodbye cleanly. | **Voluntary exit** — ending for real so the task does not haunt your evening as cognitive residue. |
 
-Underneath this sits Karma Yoga: *you do the work, and the result is not yours.* If satisfaction is tied only to external praise, metrics, or deliverables—all of which are fragile and increasingly automatable—work feels like it never pays. What is actually yours is what changed in *you*: the clarity won, the patience exercised, the craft deepened. That harvest survives work that went badly, and it survives an era where output is abundant.
+Underneath this sits Karma Yoga—an ancient form of cognitive decentering: *you do the work, and the result is not yours.* If satisfaction is tied only to external praise, metrics, or deliverables—all of which are fragile and increasingly automatable—work feels like it never pays. What is actually yours is what changed in *you*: the clarity won, the patience exercised, the craft deepened. That harvest survives work that went badly, and it survives an era where output is abundant.
 
 ## VII. Why We Built a Machine
 
@@ -104,7 +104,7 @@ A fair question follows immediately: *why build an AI for this at all? Why can't
 
 Because of the paradox of self-facilitation: **you cannot appoint the thief to be the night watchman.** The part of the brain trying to focus is the exact same part trying to escape. In silent thought, you can rationalize avoiding a hard problem in half a second. Answering *"what changed in you?"* silently inside your own head takes a beat and evaporates.
 
-Speaking out loud into a room—to an attentive presence that simply waits—changes the physics of attention. Self-deception falls apart when you have to speak it aloud.
+Speaking out loud into a room—to an attentive presence that simply waits—changes the physics of attention. It creates the slight distance that cognitive decentering requires: self-deception falls apart when you have to speak it aloud.
 
 Most conversational AI is chatty, flattering, and eager to please—which turns it into another seductive distraction. Turning to a warm, endlessly accommodating voice relieves an aversive state just as quickly as opening another tab.
 
@@ -120,7 +120,7 @@ Horwath's critique of "Airbrain" also leaves an essential design boundary for Wo
 
 Productivity culture tried to turn human beings into efficient machines. Artificial intelligence has decisively beaten us at that game.
 
-The goal of human work can no longer be maximizing output per hour. Work is where we spend the best hours of our waking lives. If we spend those hours flinching, resenting, and hurrying to be done, we have traded our lives away for outputs a model will soon generate in seconds.
+Cognitive decentering does not have to mean human irrelevance. Being displaced from the center of throughput is an invitation to stop organizing our waking lives around output—and to loosen the ego's frantic grip on the work itself. Work is where we spend the best hours of our lives. If we spend those hours flinching, resenting, and hurrying to be done, we have traded our lives away for artifacts a model will soon generate in seconds.
 
 When work is approached as a meditation, getting things done ceases to be an adversarial battle against yourself. It becomes how you practice being awake.
 
