@@ -115,6 +115,8 @@ export const EXTERNAL_WORK: ExternalFeedItem[] = [
     category: 'product',
     publishedDate: '2027-01-01',
     yearLabel: 'ongoing',
+    image: '/img/workalive/ios-session.png',
+    imageAlt: 'WorkAlive iOS live session showing the Constellation Bloom orb, stage progress arc, timer, and voice controls',
     href: 'https://workalive.space',
     linkLabel: 'workalive.space',
   },
