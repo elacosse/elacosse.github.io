@@ -11,7 +11,7 @@ authors:
   - name: "Eric Lacosse"
     role: "Staff Research Scientist, Champalimaud Foundation"
     avatar: "/images/authors/eric.svg"
-    bio: "Eric Lacosse is a Staff Research Scientist at the Champalimaud Foundation in Lisbon, working at the intersection of artificial intelligence, human cognition, and interactive software."
+    bio: "Eric Lacosse is a Staff Research Scientist at the Champalimaud Foundation in Lisbon, working at the intersections of artificial intelligence, human and machine cognition, and neuroscience."
     links:
       - label: "GitHub"
         url: "https://github.com/elacosse"

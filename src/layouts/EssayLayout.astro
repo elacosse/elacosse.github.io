@@ -292,4 +292,21 @@ const pageUrl = new URL(`/dispatches/${entry.slug}/`, Astro.site || SITE.url).hr
     color: #71717a;
     margin-top: 0.5rem;
   }
+
+  .editorial-prose :global(hr) {
+    border: 0;
+    margin: 3rem auto;
+    height: auto;
+    text-align: center;
+    overflow: visible;
+  }
+
+  .editorial-prose :global(hr::before) {
+    content: "*\00a0\00a0\00a0*\00a0\00a0\00a0*";
+    display: inline-block;
+    font-family: "Roboto Serif", Georgia, serif;
+    font-size: 1rem;
+    letter-spacing: 0.25em;
+    color: #a1a1aa;
+  }
 </style>
