@@ -152,17 +152,6 @@ export const EXTERNAL_WORK: ExternalFeedItem[] = [
     linkLabel: 'github.com/elacosse/talos-pub',
   },
   {
-    id: 'workalive',
-    title: 'WorkAlive — AI Voice Guide for Focused, Mindful Work',
-    description:
-      'An AI voice guide for focused, mindful work—guiding you aloud through a structured work session to get started, stay with resistance, and find more enjoyment in what you do.',
-    category: 'product',
-    publishedDate: '2026-11-20',
-    yearLabel: 'ongoing',
-    href: 'https://workalive.space',
-    linkLabel: 'workalive.space',
-  },
-  {
     id: 'cognitive-communication-interface',
     title: 'Cognitive Communication Interface',
     description:
