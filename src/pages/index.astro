@@ -39,6 +39,8 @@ const dispatchItems: FeedItem[] = dispatches.map((entry) => ({
   href: `/dispatches/${entry.id}/`,
   isExternal: false,
   linkLabel: 'Read dispatch',
+  thumbnail: entry.data.coverImage,
+  thumbnailAlt: entry.data.coverCaption || entry.data.title,
   kind: 'dispatch',
 }));
 
