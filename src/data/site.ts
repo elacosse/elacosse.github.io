@@ -108,6 +108,17 @@ export interface ExternalFeedItem {
 
 export const EXTERNAL_WORK: ExternalFeedItem[] = [
   {
+    id: 'workalive',
+    title: 'WorkAlive - An AI facilitator for work as meditation.',
+    description:
+      'A voice-led AI facilitator that turns everyday tasks into a meditative practice—guiding you aloud through structured sessions to begin with intention, stay present with your work, and cultivate the skill of bringing greater joy to what you do.',
+    category: 'product',
+    publishedDate: '2027-01-01',
+    yearLabel: 'ongoing',
+    href: 'https://workalive.space',
+    linkLabel: 'workalive.space',
+  },
+  {
     id: 'talos',
     title: 'Talos — My Custom Sovereign Personal AI Agent',
     description:
